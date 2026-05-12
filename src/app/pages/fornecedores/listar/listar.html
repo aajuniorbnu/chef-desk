@@ -1,0 +1,49 @@
+<section class="space-y-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="text-3xl font-black text-stone-900">Fornecedores</h2>
+      <p class="mt-1 text-sm text-stone-500">Cadastro comercial e categorias de compra.</p>
+    </div>
+    <a routerLink="/fornecedores/cadastrar" class="chef-button">Novo fornecedor</a>
+  </div>
+
+  <div class="chef-card overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-orange-100 text-left text-sm">
+        <thead class="bg-chef-50 text-xs uppercase text-stone-500">
+          <tr>
+            <th class="px-5 py-3 font-black">Nome</th>
+            <th class="px-5 py-3 font-black">CNPJ</th>
+            <th class="px-5 py-3 font-black">Contato</th>
+            <th class="px-5 py-3 font-black">Cidade</th>
+            <th class="px-5 py-3 font-black">Status</th>
+            <th class="px-5 py-3 text-right font-black">Acoes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-orange-100 bg-white">
+          @for (item of itens(); track item.id) {
+            <tr>
+              <td class="px-5 py-4 font-bold text-stone-900">{{ item.nome }}</td>
+              <td class="px-5 py-4 text-stone-600">{{ item.cnpj }}</td>
+              <td class="px-5 py-4 text-stone-600">{{ item.email }}<br>{{ item.telefone }}</td>
+              <td class="px-5 py-4 text-stone-600">{{ item.cidade }} - {{ item.estado }}</td>
+              <td class="px-5 py-4">
+                <span class="rounded-full bg-chef-100 px-3 py-1 text-xs font-bold text-chef-800">{{ item.ativo ? "Ativo" : "Inativo" }}</span>
+              </td>
+              <td class="px-5 py-4">
+                <div class="flex justify-end gap-2">
+                  <a [routerLink]="['/fornecedores/editar', item.id]" class="chef-button-secondary">Editar</a>
+                  <button type="button" class="chef-button-secondary" (click)="excluir(item.id)">Excluir</button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="px-5 py-8 text-center text-stone-500">Nenhum fornecedor encontrado.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

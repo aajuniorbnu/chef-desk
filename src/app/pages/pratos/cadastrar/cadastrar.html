@@ -1,0 +1,17 @@
+<section class="mx-auto max-w-3xl space-y-5">
+  <div>
+    <a routerLink="/pratos" class="text-sm font-bold text-chef-700">Voltar para pratos</a>
+    <h2 class="mt-2 text-3xl font-black text-stone-900">Novo prato</h2>
+  </div>
+  <form class="chef-card grid gap-4 p-5 md:grid-cols-2" (ngSubmit)="cadastrar()">
+    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Categoria</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="categoria" [ngModel]="form().categoria" (ngModelChange)="atualizarCampo('categoria', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Descricao</span><textarea class="w-full rounded-md border border-orange-200 px-3 py-2" name="descricao" [ngModel]="form().descricao" (ngModelChange)="atualizarCampo('descricao', $event)"></textarea></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Preco</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="preco" [ngModel]="form().preco" (ngModelChange)="atualizarNumero('preco', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Tempo preparo</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="tempoPreparo" [ngModel]="form().tempoPreparo" (ngModelChange)="atualizarNumero('tempoPreparo', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Imagem URL</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="imagemUrl" [ngModel]="form().imagemUrl" (ngModelChange)="atualizarCampo('imagemUrl', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">IDs dos ingredientes</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="ingredientesIds" [ngModel]="form().ingredientesIds.join(',')" (ngModelChange)="atualizarIngredientesIds($event)" placeholder="Ex: 1,2,3"></label>
+    <label class="flex items-center gap-2 md:col-span-2"><input type="checkbox" name="ativo" [ngModel]="form().ativo" (ngModelChange)="atualizarCampo('ativo', $event)"> <span class="text-sm font-bold">Ativo</span></label>
+    <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/pratos" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Cadastrar</button></div>
+  </form>
+</section>

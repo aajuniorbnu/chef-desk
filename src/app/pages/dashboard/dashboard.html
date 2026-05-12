@@ -1,0 +1,195 @@
+<section class="space-y-6">
+  <div class="overflow-hidden rounded-lg bg-chef-500 text-white shadow-soft">
+    <div class="grid gap-8 px-6 py-8 md:grid-cols-[1.3fr_0.7fr] md:px-8">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-orange-100">Painel operacional</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-black leading-tight md:text-5xl">
+          Controle pedidos, cozinha e estoque em uma visao clara.
+        </h2>
+        <p class="mt-4 max-w-xl text-base leading-7 text-orange-50">
+          Uma dashboard leve para acompanhar o restaurante enquanto a operacao acontece.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a routerLink="/pedidos/cadastrar" class="rounded-md bg-white px-4 py-2 text-sm font-bold text-chef-700 transition hover:bg-orange-50">
+            Novo pedido
+          </a>
+          <a routerLink="/pratos" class="rounded-md border border-orange-200 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/10">
+            Ver cardapio
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-orange-300/60 bg-white/15 p-5">
+        <p class="text-sm font-bold text-orange-50">Resumo da noite</p>
+        <div class="mt-5 space-y-4">
+          @for (item of operacao; track item.nome) {
+            <div>
+              <div class="flex items-center justify-between gap-3 text-sm">
+                <span class="font-semibold">{{ item.nome }}</span>
+                <span class="text-orange-100">{{ item.status }}</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-white/20">
+                <div class="h-2 rounded-full bg-white" [style.width]="item.progresso"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    @for (indicador of indicadores; track indicador.titulo) {
+      <article class="chef-card p-5">
+        <p class="text-sm font-semibold text-stone-500">{{ indicador.titulo }}</p>
+        <strong class="mt-3 block text-3xl font-black text-stone-900">{{ indicador.valor }}</strong>
+        <span class="mt-2 block text-sm text-chef-700">{{ indicador.detalhe }}</span>
+      </article>
+    }
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-[0.75fr_1.25fr]">
+    <section class="chef-card p-5 xl:col-span-2">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-black text-stone-900">Vendas da semana</h3>
+          <p class="mt-1 text-sm text-stone-500">Comparativo diario do faturamento.</p>
+        </div>
+        <a routerLink="/pedidos" class="chef-button-secondary">Ver pedidos</a>
+      </div>
+
+      <div class="mt-6 grid min-h-72 grid-cols-7 items-end gap-3 rounded-lg bg-chef-50 p-4">
+        @for (item of vendasSemana; track item.dia) {
+          <div class="flex h-64 flex-col justify-end gap-2">
+            <div class="text-center text-xs font-bold text-chef-800">{{ item.valor }}</div>
+            <div class="flex min-h-40 items-end rounded-md bg-white p-1">
+              <div class="w-full rounded-md bg-chef-500" [style.height]="item.altura"></div>
+            </div>
+            <div class="text-center text-sm font-bold text-stone-600">{{ item.dia }}</div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="chef-card p-5">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <h3 class="text-lg font-black text-stone-900">Ações  rapidas</h3>
+          <p class="mt-1 text-sm text-stone-500">Fluxos principais do restaurante.</p>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-3">
+        @for (atalho of atalhos; track atalho.rota) {
+          <a [routerLink]="atalho.rota" class="block rounded-lg border border-orange-100 bg-chef-50 p-4 transition hover:border-chef-300 hover:bg-white">
+            <strong class="block text-sm font-black text-stone-900">{{ atalho.titulo }}</strong>
+            <span class="mt-1 block text-sm text-stone-500">{{ atalho.descricao }}</span>
+          </a>
+        }
+      </div>
+    </section>
+
+    <section class="chef-card overflow-hidden">
+      <div class="border-b border-orange-100 p-5">
+        <h3 class="text-lg font-black text-stone-900">Fila da cozinha</h3>
+        <p class="mt-1 text-sm text-stone-500">Pedidos recentes e prioridade de preparo.</p>
+      </div>
+
+      <div class="divide-y divide-orange-100">
+        <div class="grid grid-cols-[1fr_auto] gap-4 p-5">
+          <div>
+            <p class="font-bold text-stone-900">Mesa 12</p>
+            <p class="mt-1 text-sm text-stone-500">Risoto, salada da casa, suco natural</p>
+          </div>
+          <span class="h-fit rounded-full bg-chef-100 px-3 py-1 text-xs font-bold text-chef-800">Em preparo</span>
+        </div>
+        <div class="grid grid-cols-[1fr_auto] gap-4 p-5">
+          <div>
+            <p class="font-bold text-stone-900">Mesa 04</p>
+            <p class="mt-1 text-sm text-stone-500">Burger artesanal, batata rustica</p>
+          </div>
+          <span class="h-fit rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-800">Prioridade</span>
+        </div>
+        <div class="grid grid-cols-[1fr_auto] gap-4 p-5">
+          <div>
+            <p class="font-bold text-stone-900">Balcão</p>
+            <p class="mt-1 text-sm text-stone-500">Café, torta de limao</p>
+          </div>
+          <span class="h-fit rounded-full bg-stone-100 px-3 py-1 text-xs font-bold text-stone-700">Aguardando</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chef-card p-5">
+      <h3 class="text-lg font-black text-stone-900">Categorias mais vendidas</h3>
+      <p class="mt-1 text-sm text-stone-500">Distribuição dos pedidos por tipo.</p>
+
+      <div class="mt-5 grid gap-5 sm:grid-cols-[160px_1fr]">
+        <div
+          class="mx-auto size-40 rounded-full"
+          style="background: conic-gradient(#f47b14 0 46%, #ffbb61 46% 74%, #fde68a 74% 90%, #d6d3d1 90% 100%);"
+        ></div>
+
+        <div class="space-y-4">
+          @for (categoria of categorias; track categoria.nome) {
+            <div>
+              <div class="mb-1 flex items-center justify-between gap-3 text-sm">
+                <span class="flex items-center gap-2 font-semibold text-stone-700">
+                  <span
+                    class="size-3 rounded-full"
+                    [class.bg-chef-500]="categoria.cor === 'bg-chef-500'"
+                    [class.bg-orange-300]="categoria.cor === 'bg-orange-300'"
+                    [class.bg-amber-200]="categoria.cor === 'bg-amber-200'"
+                    [class.bg-stone-300]="categoria.cor === 'bg-stone-300'"
+                  ></span>
+                  {{ categoria.nome }}
+                </span>
+                <span class="font-black text-stone-900">{{ categoria.valor }}</span>
+              </div>
+              <div class="h-2 rounded-full bg-orange-100">
+                <div class="h-2 rounded-full bg-chef-500" [style.width]="categoria.valor"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="chef-card overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 p-5">
+        <div>
+          <h3 class="text-lg font-black text-stone-900">Resumo por origem</h3>
+          <p class="mt-1 text-sm text-stone-500">Tabela operacional dos pedidos do dia.</p>
+        </div>
+        
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-orange-100 text-left text-sm">
+          <thead class="bg-chef-50 text-xs uppercase text-stone-500">
+            <tr>
+              <th class="px-5 py-3 font-black">Origem</th>
+              <th class="px-5 py-3 font-black">Pedidos</th>
+              <th class="px-5 py-3 font-black">Total</th>
+              <th class="px-5 py-3 font-black">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-orange-100 bg-white">
+            @for (linha of resumoPedidos; track linha.origem) {
+              <tr>
+                <td class="px-5 py-4 font-bold text-stone-900">{{ linha.origem }}</td>
+                <td class="px-5 py-4 text-stone-600">{{ linha.quantidade }}</td>
+                <td class="px-5 py-4 font-bold text-chef-700">{{ linha.total }}</td>
+                <td class="px-5 py-4">
+                  <span class="rounded-full bg-chef-100 px-3 py-1 text-xs font-bold text-chef-800">
+                    {{ linha.status }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>

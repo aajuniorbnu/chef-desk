@@ -1,0 +1,80 @@
+import { Component, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { FornecedorEditarRequest } from '../../../models/fornecedor.model';
+import { FornecedorService } from '../../../service/fornecedor.service';
+
+@Component({
+  selector: 'app-fornecedor-editar',
+  standalone: true,
+  imports: [FormsModule, RouterLink],
+  templateUrl: './editar.html',
+})
+export class FornecedorEditarComponent implements OnInit {
+  id: number | undefined = undefined;
+
+  form = signal<FornecedorEditarRequest>({
+    nome: "",
+    cnpj: "",
+    email: "",
+    telefone: "",
+    cidade: "",
+    estado: "",
+    categoria: "",
+    ativo: true,
+  });
+
+  constructor(
+    private fornecedorService: FornecedorService,
+    private activatedRoute: ActivatedRoute,
+    private router: Router
+  ) {
+    this.id = parseInt(this.activatedRoute.snapshot.paramMap.get("id")!);
+  }
+
+  ngOnInit() {
+    this.carregarDados();
+  }
+
+  atualizarCampo(campo: keyof FornecedorEditarRequest, valor: any) {
+    this.form.update((formAtual) => ({
+      ...formAtual,
+      [campo]: valor,
+    }));
+  }
+
+  carregarDados() {
+    this.fornecedorService.obterPorId(this.id!).subscribe({
+      next: (dado) => {
+        this.form.update((formAtual) => ({
+          ...formAtual,
+          nome: dado.nome,
+          cnpj: dado.cnpj,
+          email: dado.email,
+          telefone: dado.telefone,
+          cidade: dado.cidade,
+          estado: dado.estado,
+          categoria: dado.categoria,
+          ativo: dado.ativo,
+        }));
+      },
+      error: (erro) => {
+        console.error("Ocorreu um erro ao carregar o fornecedor:" + erro);
+        alert("Nao foi possível carregar o fornecedor");
+      },
+    });
+  }
+
+  editar() {
+    this.fornecedorService.editar(this.id!, this.form()).subscribe({
+      next: () => {
+        alert("Fornecedor alterado com sucesso");
+        this.router.navigate(["/fornecedores"]);
+      },
+      error: (erro) => {
+        console.error("Ocorreu um erro ao tentar editar o fornecedor:" + erro);
+        alert("Nao foi possível alterar o fornecedor");
+      },
+    });
+  }
+}

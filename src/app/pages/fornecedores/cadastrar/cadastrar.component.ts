@@ -1,0 +1,49 @@
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { FornecedorCadastroRequest } from '../../../models/fornecedor.model';
+import { FornecedorService } from '../../../service/fornecedor.service';
+
+@Component({
+  selector: 'app-fornecedor-cadastrar',
+  standalone: true,
+  imports: [FormsModule, RouterLink],
+  templateUrl: './cadastrar.html',
+})
+export class FornecedorCadastrarComponent {
+  form = signal<FornecedorCadastroRequest>({
+    nome: "",
+    cnpj: "",
+    email: "",
+    telefone: "",
+    cidade: "",
+    estado: "",
+    categoria: "",
+    ativo: true,
+  });
+
+  constructor(
+    private fornecedorService: FornecedorService,
+    private router: Router
+  ) {}
+
+  atualizarCampo(campo: keyof FornecedorCadastroRequest, valor: any) {
+    this.form.update((formAtual) => ({
+      ...formAtual,
+      [campo]: valor,
+    }));
+  }
+
+  cadastrar() {
+    this.fornecedorService.cadastrar(this.form()).subscribe({
+      next: () => {
+        alert("Fornecedor cadastrado com sucesso");
+        this.router.navigate(["/fornecedores"]);
+      },
+      error: (erro) => {
+        console.error("Ocorreu um erro ao tentar cadastrar o fornecedor:" + erro);
+        alert("Nao foi possível cadastrar o fornecedor");
+      },
+    });
+  }
+}

@@ -1,0 +1,14 @@
+<section class="mx-auto max-w-4xl space-y-5">
+  <div><a routerLink="/funcionarios" class="text-sm font-bold text-chef-700">Voltar para funcionarios</a><h2 class="mt-2 text-3xl font-black text-stone-900">Editar funcionario</h2></div>
+  <form class="chef-card grid gap-4 p-5 md:grid-cols-2" (ngSubmit)="editar()">
+    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">CPF</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="cpf" [ngModel]="form().cpf" (ngModelChange)="atualizarCampo('cpf', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Email</span><input type="email" class="w-full rounded-md border border-orange-200 px-3 py-2" name="email" [ngModel]="form().email" (ngModelChange)="atualizarCampo('email', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Cargo</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="cargo" [ngModel]="form().cargo" (ngModelChange)="atualizarCampo('cargo', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Turno</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="turno" [ngModel]="form().turno" (ngModelChange)="atualizarCampo('turno', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Salario</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="salario" [ngModel]="form().salario" (ngModelChange)="atualizarCampo('salario', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Data admissao</span><input type="date" class="w-full rounded-md border border-orange-200 px-3 py-2" name="dataAdmissao" [ngModel]="form().dataAdmissao" (ngModelChange)="atualizarCampo('dataAdmissao', $event)"></label>
+    <label class="flex items-center gap-2"><input type="checkbox" name="ativo" [ngModel]="form().ativo" (ngModelChange)="atualizarCampo('ativo', $event)"> <span class="text-sm font-bold">Ativo</span></label>
+    <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/funcionarios" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Salvar</button></div>
+  </form>
+</section>

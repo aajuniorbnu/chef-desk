@@ -1,0 +1,12 @@
+<section class="mx-auto max-w-3xl space-y-5">
+  <div><a routerLink="/pedidos" class="text-sm font-bold text-chef-700">Voltar para pedidos</a><h2 class="mt-2 text-3xl font-black text-stone-900">Editar pedido</h2></div>
+  <form class="chef-card grid gap-4 p-5 md:grid-cols-2" (ngSubmit)="editar()">
+    <label class="space-y-1"><span class="text-sm font-bold">Cliente ID</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="clienteId" [ngModel]="form().clienteId" (ngModelChange)="atualizarCampo('clienteId', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Funcionario ID</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="funcionarioId" [ngModel]="form().funcionarioId" (ngModelChange)="atualizarCampo('funcionarioId', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Mesa</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="mesa" [ngModel]="form().mesa" (ngModelChange)="atualizarCampo('mesa', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Status</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Total</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="total" [ngModel]="form().total" (ngModelChange)="atualizarCampo('total', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Observacao</span><textarea class="w-full rounded-md border border-orange-200 px-3 py-2" name="observacao" [ngModel]="form().observacao" (ngModelChange)="atualizarCampo('observacao', $event)"></textarea></label>
+    <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/pedidos" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Salvar</button></div>
+  </form>
+</section>

@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #fff8ed;
+    color: #2f1d12;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .chef-card {
+    @apply rounded-lg border border-orange-100 bg-white/85 shadow-soft;
+  }
+
+  .chef-button {
+    @apply inline-flex items-center justify-center rounded-md bg-chef-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-chef-600 focus:outline-none focus:ring-2 focus:ring-chef-300;
+  }
+
+  .chef-button-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-chef-800 transition hover:bg-chef-50 focus:outline-none focus:ring-2 focus:ring-chef-200;
+  }
+}
