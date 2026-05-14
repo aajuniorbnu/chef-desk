@@ -19,7 +19,7 @@ export class FornecedorCadastrarComponent {
     cidade: "",
     estado: "",
     categoria: "",
-    ativo: true,
+    status: "ATIVO",
   });
 
   constructor(
@@ -35,6 +35,10 @@ export class FornecedorCadastrarComponent {
   }
 
   cadastrar() {
+    if (!this.formularioValido()) {
+      return;
+    }
+
     this.fornecedorService.cadastrar(this.form()).subscribe({
       next: () => {
         alert("Fornecedor cadastrado com sucesso");
@@ -45,5 +49,20 @@ export class FornecedorCadastrarComponent {
         alert("Nao foi possível cadastrar o fornecedor");
       },
     });
+  }
+
+  private formularioValido(): boolean {
+    const { nome, cnpj, email, telefone, cidade, estado, categoria, status } = this.form();
+
+    return Boolean(
+      nome.trim() &&
+        cnpj.trim() &&
+        email.trim() &&
+        telefone.trim() &&
+        cidade.trim() &&
+        estado.trim() &&
+        categoria.trim() &&
+        status
+    );
   }
 }

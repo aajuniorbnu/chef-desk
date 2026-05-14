@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PratoEditarRequest } from '../../../models/prato.model';
+import { ativoParaStatus } from '../../../models/status-ativo.model';
 import { PratoService } from '../../../service/prato.service';
 
 @Component({
@@ -21,7 +22,7 @@ export class PratoEditarComponent implements OnInit {
     tempoPreparo: 0,
     imagemUrl: "",
     ingredientesIds: [],
-    ativo: true,
+    status: "ATIVO",
   });
 
   constructor(
@@ -74,7 +75,7 @@ export class PratoEditarComponent implements OnInit {
           tempoPreparo: dado.tempoPreparo,
           imagemUrl: dado.imagemUrl ?? "",
           ingredientesIds: dado.ingredientesIds,
-          ativo: dado.ativo,
+          status: ativoParaStatus(dado.ativo),
         }));
       },
       error: (erro) => {

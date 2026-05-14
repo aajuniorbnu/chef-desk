@@ -1,3 +1,5 @@
+import { StatusAtivo } from './status-ativo.model';
+
 export interface FuncionarioCadastroRequest {
   nome: string;
   cpf: string;
@@ -6,7 +8,7 @@ export interface FuncionarioCadastroRequest {
   turno: string;
   salario: number;
   dataAdmissao: string;
-  ativo: boolean;
+  status: StatusAtivo;
 }
 
 export interface FuncionarioEditarRequest {
@@ -17,7 +19,7 @@ export interface FuncionarioEditarRequest {
   turno: string;
   salario: number;
   dataAdmissao: string;
-  ativo: boolean;
+  status: StatusAtivo;
 }
 
 export interface FuncionarioResponse {

@@ -31,6 +31,10 @@ export class ClienteCadastrarComponent {
   }
 
   cadastrar() {
+    if (!this.formularioValido()) {
+      return;
+    }
+
     this.clienteService.cadastrar(this.form()).subscribe({
       next: () => {
         alert("Cliente cadastrado com sucesso");
@@ -41,5 +45,11 @@ export class ClienteCadastrarComponent {
         alert("Nao foi possível cadastrar o cliente");
       },
     });
+  }
+
+  private formularioValido(): boolean {
+    const { nome, email, telefone, dataNascimento } = this.form();
+
+    return Boolean(nome.trim() && email.trim() && telefone.trim() && dataNascimento);
   }
 }

@@ -25,7 +25,7 @@ export class PratoListarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao listar os pratos:" + erro);
-        alert("Nao foi possível listar os pratos");
+        this.itens.set([]);
       },
     });
   }

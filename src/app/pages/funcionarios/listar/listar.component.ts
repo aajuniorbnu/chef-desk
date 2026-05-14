@@ -25,7 +25,7 @@ export class FuncionarioListarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao listar os funcionarios:" + erro);
-        alert("Nao foi possível listar os funcionarios");
+        this.itens.set([]);
       },
     });
   }

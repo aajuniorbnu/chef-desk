@@ -8,7 +8,13 @@
     <label class="space-y-1"><span class="text-sm font-bold">Cidade</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="cidade" [ngModel]="form().cidade" (ngModelChange)="atualizarCampo('cidade', $event)"></label>
     <label class="space-y-1"><span class="text-sm font-bold">Estado</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="estado" [ngModel]="form().estado" (ngModelChange)="atualizarCampo('estado', $event)"></label>
     <label class="space-y-1"><span class="text-sm font-bold">Categoria</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="categoria" [ngModel]="form().categoria" (ngModelChange)="atualizarCampo('categoria', $event)"></label>
-    <label class="flex items-center gap-2"><input type="checkbox" name="ativo" [ngModel]="form().ativo" (ngModelChange)="atualizarCampo('ativo', $event)"> <span class="text-sm font-bold">Ativo</span></label>
+    <label class="space-y-1">
+      <span class="text-sm font-bold">Status</span>
+      <select class="w-full cursor-pointer rounded-md border border-orange-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
+        <option value="ATIVO">Ativo</option>
+        <option value="INATIVO">Inativo</option>
+      </select>
+    </label>
     <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/fornecedores" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Salvar</button></div>
   </form>
 </section>

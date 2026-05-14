@@ -25,7 +25,7 @@ export class FornecedorListarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao listar os fornecedores:" + erro);
-        alert("Nao foi possível listar os fornecedores");
+        this.itens.set([]);
       },
     });
   }

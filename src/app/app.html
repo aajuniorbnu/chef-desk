@@ -1,6 +1,6 @@
 <div class="min-h-screen bg-chef-50">
-  <aside class="fixed inset-y-0 left-0 hidden w-64 border-r border-orange-100 bg-white/90 px-5 py-6 shadow-soft lg:block">
-    <a routerLink="/" class="block">
+  <aside class="fixed inset-y-0 left-0 hidden w-64 border-r border-chef-100 bg-white/90 px-5 py-6 shadow-soft lg:block">
+    <a routerLink="/" class="block cursor-pointer">
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-chef-600">ChefDesk</p>
       <h1 class="mt-2 text-2xl font-black text-stone-900">Gestao do restaurante</h1>
     </a>
@@ -11,8 +11,11 @@
           [routerLink]="item.rota"
           routerLinkActive="bg-chef-100 text-chef-900"
           [routerLinkActiveOptions]="{ exact: item.rota === '/' }"
-          class="flex min-h-11 items-center rounded-md px-3 text-sm font-semibold text-stone-600 transition hover:bg-chef-100 hover:text-chef-900"
+          class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-sm font-semibold text-stone-600 transition hover:bg-chef-100 hover:text-chef-900"
         >
+          <svg class="size-5 shrink-0 text-chef-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path [attr.d]="item.iconPath"></path>
+          </svg>
           {{ item.titulo }}
         </a>
       }
@@ -20,9 +23,9 @@
   </aside>
 
   <div class="lg:pl-64">
-    <header class="sticky top-0 z-10 border-b border-orange-100 bg-chef-50/90 px-4 py-4 backdrop-blur md:px-8">
+    <header class="sticky top-0 z-10 border-b border-chef-100 bg-chef-50/90 px-4 py-4 backdrop-blur md:px-8">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        <a routerLink="/" class="lg:hidden">
+        <a routerLink="/" class="cursor-pointer lg:hidden">
           <p class="text-lg font-black text-chef-800">ChefDesk</p>
         </a>
 

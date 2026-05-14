@@ -19,7 +19,7 @@ export class PratoCadastrarComponent {
     tempoPreparo: 0,
     imagemUrl: "",
     ingredientesIds: [],
-    ativo: true,
+    status: "ATIVO",
   });
 
   constructor(
@@ -54,6 +54,10 @@ export class PratoCadastrarComponent {
   }
 
   cadastrar() {
+    if (!this.formularioValido()) {
+      return;
+    }
+
     this.pratoService.cadastrar(this.form()).subscribe({
       next: () => {
         alert("Prato cadastrado com sucesso");
@@ -64,5 +68,18 @@ export class PratoCadastrarComponent {
         alert("Nao foi possível cadastrar o prato");
       },
     });
+  }
+
+  private formularioValido(): boolean {
+    const { nome, descricao, categoria, preco, tempoPreparo, status } = this.form();
+
+    return Boolean(
+      nome.trim() &&
+        descricao.trim() &&
+        categoria.trim() &&
+        preco > 0 &&
+        tempoPreparo > 0 &&
+        status
+    );
   }
 }

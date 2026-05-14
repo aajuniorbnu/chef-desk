@@ -8,7 +8,13 @@
     <label class="space-y-1"><span class="text-sm font-bold">Turno</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="turno" [ngModel]="form().turno" (ngModelChange)="atualizarCampo('turno', $event)"></label>
     <label class="space-y-1"><span class="text-sm font-bold">Salario</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="salario" [ngModel]="form().salario" (ngModelChange)="atualizarCampo('salario', $event)"></label>
     <label class="space-y-1"><span class="text-sm font-bold">Data admissao</span><input type="date" class="w-full rounded-md border border-orange-200 px-3 py-2" name="dataAdmissao" [ngModel]="form().dataAdmissao" (ngModelChange)="atualizarCampo('dataAdmissao', $event)"></label>
-    <label class="flex items-center gap-2"><input type="checkbox" name="ativo" [ngModel]="form().ativo" (ngModelChange)="atualizarCampo('ativo', $event)"> <span class="text-sm font-bold">Ativo</span></label>
+    <label class="space-y-1">
+      <span class="text-sm font-bold">Status</span>
+      <select class="w-full cursor-pointer rounded-md border border-orange-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
+        <option value="ATIVO">Ativo</option>
+        <option value="INATIVO">Inativo</option>
+      </select>
+    </label>
     <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/funcionarios" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Salvar</button></div>
   </form>
 </section>

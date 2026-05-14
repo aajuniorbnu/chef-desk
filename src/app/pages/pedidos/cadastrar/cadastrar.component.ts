@@ -34,6 +34,10 @@ export class PedidoCadastrarComponent {
   }
 
   cadastrar() {
+    if (!this.formularioValido()) {
+      return;
+    }
+
     this.pedidoService.cadastrar(this.form()).subscribe({
       next: () => {
         alert("Pedido cadastrado com sucesso");
@@ -44,5 +48,11 @@ export class PedidoCadastrarComponent {
         alert("Nao foi possível cadastrar o pedido");
       },
     });
+  }
+
+  private formularioValido(): boolean {
+    const { clienteId, funcionarioId, status, itens, total } = this.form();
+
+    return Boolean(clienteId > 0 && funcionarioId > 0 && status.trim() && itens.length > 0 && total > 0);
   }
 }

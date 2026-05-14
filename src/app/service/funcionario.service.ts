@@ -6,6 +6,7 @@ import {
   FuncionarioEditarRequest,
   FuncionarioResponse,
 } from '../models/funcionario.model';
+import { StatusAtivo, statusParaAtivo } from '../models/status-ativo.model';
 
 @Injectable({
   providedIn: 'root',
@@ -16,7 +17,10 @@ export class FuncionarioService {
   constructor(private httpClient: HttpClient) {}
 
   cadastrar(request: FuncionarioCadastroRequest): Observable<void> {
-    return this.httpClient.post<void>(`${this.baseUrl}/api/v1/restaurante/funcionarios`, request);
+    return this.httpClient.post<void>(
+      `${this.baseUrl}/api/v1/restaurante/funcionarios`,
+      this.montarRequestApi(request)
+    );
   }
 
   listar(): Observable<FuncionarioResponse[]> {
@@ -32,10 +36,22 @@ export class FuncionarioService {
   }
 
   editar(id: number, request: FuncionarioEditarRequest): Observable<void> {
-    return this.httpClient.put<void>(`${this.baseUrl}/api/v1/restaurante/funcionarios/${id}`, request);
+    return this.httpClient.put<void>(
+      `${this.baseUrl}/api/v1/restaurante/funcionarios/${id}`,
+      this.montarRequestApi(request)
+    );
   }
 
   excluir(id: number): Observable<void> {
     return this.httpClient.delete<void>(`${this.baseUrl}/api/v1/restaurante/funcionarios/${id}`);
+  }
+
+  private montarRequestApi<T extends { status: StatusAtivo }>(request: T): Omit<T, "status"> & { ativo: boolean } {
+    const { status, ...dados } = request;
+
+    return {
+      ...dados,
+      ativo: statusParaAtivo(status),
+    };
   }
 }

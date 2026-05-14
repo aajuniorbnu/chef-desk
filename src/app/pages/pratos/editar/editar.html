@@ -11,7 +11,13 @@
     <label class="space-y-1"><span class="text-sm font-bold">Tempo preparo</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="tempoPreparo" [ngModel]="form().tempoPreparo" (ngModelChange)="atualizarNumero('tempoPreparo', $event)"></label>
     <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Imagem URL</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="imagemUrl" [ngModel]="form().imagemUrl" (ngModelChange)="atualizarCampo('imagemUrl', $event)"></label>
     <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">IDs dos ingredientes</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="ingredientesIds" [ngModel]="form().ingredientesIds.join(',')" (ngModelChange)="atualizarIngredientesIds($event)" placeholder="Ex: 1,2,3"></label>
-    <label class="flex items-center gap-2 md:col-span-2"><input type="checkbox" name="ativo" [ngModel]="form().ativo" (ngModelChange)="atualizarCampo('ativo', $event)"> <span class="text-sm font-bold">Ativo</span></label>
+    <label class="space-y-1 md:col-span-2">
+      <span class="text-sm font-bold">Status</span>
+      <select class="w-full cursor-pointer rounded-md border border-orange-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
+        <option value="ATIVO">Ativo</option>
+        <option value="INATIVO">Inativo</option>
+      </select>
+    </label>
     <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/pratos" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Salvar</button></div>
   </form>
 </section>

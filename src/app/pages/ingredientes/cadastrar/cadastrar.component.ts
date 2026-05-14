@@ -41,6 +41,10 @@ export class IngredienteCadastrarComponent {
   }
 
   cadastrar() {
+    if (!this.formularioValido()) {
+      return;
+    }
+
     this.ingredienteService.cadastrar(this.form()).subscribe({
       next: () => {
         alert("Ingrediente cadastrado com sucesso");
@@ -51,5 +55,11 @@ export class IngredienteCadastrarComponent {
         alert("Nao foi possível cadastrar o ingrediente");
       },
     });
+  }
+
+  private formularioValido(): boolean {
+    const { nome, quantidade, unidade, fornecedorId, preco } = this.form();
+
+    return Boolean(nome.trim() && quantidade > 0 && unidade.trim() && fornecedorId > 0 && preco > 0);
   }
 }

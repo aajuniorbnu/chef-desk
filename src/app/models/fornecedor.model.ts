@@ -1,3 +1,5 @@
+import { StatusAtivo } from './status-ativo.model';
+
 export interface FornecedorCadastroRequest {
   nome: string;
   cnpj: string;
@@ -6,7 +8,7 @@ export interface FornecedorCadastroRequest {
   cidade: string;
   estado: string;
   categoria: string;
-  ativo: boolean;
+  status: StatusAtivo;
 }
 
 export interface FornecedorEditarRequest {
@@ -17,7 +19,7 @@ export interface FornecedorEditarRequest {
   cidade: string;
   estado: string;
   categoria: string;
-  ativo: boolean;
+  status: StatusAtivo;
 }
 
 export interface FornecedorResponse {

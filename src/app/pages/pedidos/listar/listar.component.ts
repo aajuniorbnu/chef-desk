@@ -25,7 +25,7 @@ export class PedidoListarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao listar os pedidos:" + erro);
-        alert("Nao foi possível listar os pedidos");
+        this.itens.set([]);
       },
     });
   }

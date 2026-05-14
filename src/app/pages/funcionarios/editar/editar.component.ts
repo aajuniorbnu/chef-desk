@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FuncionarioEditarRequest } from '../../../models/funcionario.model';
+import { ativoParaStatus } from '../../../models/status-ativo.model';
 import { FuncionarioService } from '../../../service/funcionario.service';
 
 @Component({
@@ -21,7 +22,7 @@ export class FuncionarioEditarComponent implements OnInit {
     turno: "",
     salario: 0,
     dataAdmissao: "",
-    ativo: true,
+    status: "ATIVO",
   });
 
   constructor(
@@ -55,7 +56,7 @@ export class FuncionarioEditarComponent implements OnInit {
           turno: dado.turno,
           salario: dado.salario,
           dataAdmissao: dado.dataAdmissao,
-          ativo: dado.ativo,
+          status: ativoParaStatus(dado.ativo),
         }));
       },
       error: (erro) => {

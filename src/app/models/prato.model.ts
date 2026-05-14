@@ -1,3 +1,5 @@
+import { StatusAtivo } from './status-ativo.model';
+
 export interface PratoCadastroRequest {
   nome: string;
   descricao: string;
@@ -6,7 +8,7 @@ export interface PratoCadastroRequest {
   tempoPreparo: number;
   imagemUrl?: string;
   ingredientesIds: number[];
-  ativo: boolean;
+  status: StatusAtivo;
 }
 
 export interface PratoEditarRequest {
@@ -17,7 +19,7 @@ export interface PratoEditarRequest {
   tempoPreparo: number;
   imagemUrl?: string;
   ingredientesIds: number[];
-  ativo: boolean;
+  status: StatusAtivo;
 }
 
 export interface PratoResponse {

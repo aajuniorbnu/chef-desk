@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FornecedorEditarRequest } from '../../../models/fornecedor.model';
+import { ativoParaStatus } from '../../../models/status-ativo.model';
 import { FornecedorService } from '../../../service/fornecedor.service';
 
 @Component({
@@ -21,7 +22,7 @@ export class FornecedorEditarComponent implements OnInit {
     cidade: "",
     estado: "",
     categoria: "",
-    ativo: true,
+    status: "ATIVO",
   });
 
   constructor(
@@ -55,7 +56,7 @@ export class FornecedorEditarComponent implements OnInit {
           cidade: dado.cidade,
           estado: dado.estado,
           categoria: dado.categoria,
-          ativo: dado.ativo,
+          status: ativoParaStatus(dado.ativo),
         }));
       },
       error: (erro) => {

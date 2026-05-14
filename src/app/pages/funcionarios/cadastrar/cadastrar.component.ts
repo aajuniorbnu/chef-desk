@@ -19,7 +19,7 @@ export class FuncionarioCadastrarComponent {
     turno: "",
     salario: 0,
     dataAdmissao: "",
-    ativo: true,
+    status: "ATIVO",
   });
 
   constructor(
@@ -35,6 +35,10 @@ export class FuncionarioCadastrarComponent {
   }
 
   cadastrar() {
+    if (!this.formularioValido()) {
+      return;
+    }
+
     this.funcionarioService.cadastrar(this.form()).subscribe({
       next: () => {
         alert("Funcionario cadastrado com sucesso");
@@ -45,5 +49,20 @@ export class FuncionarioCadastrarComponent {
         alert("Nao foi possível cadastrar o funcionario");
       },
     });
+  }
+
+  private formularioValido(): boolean {
+    const { nome, cpf, email, cargo, turno, salario, dataAdmissao, status } = this.form();
+
+    return Boolean(
+      nome.trim() &&
+        cpf.trim() &&
+        email.trim() &&
+        cargo.trim() &&
+        turno.trim() &&
+        salario > 0 &&
+        dataAdmissao &&
+        status
+    );
   }
 }

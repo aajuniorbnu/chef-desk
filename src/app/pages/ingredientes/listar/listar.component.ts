@@ -25,7 +25,7 @@ export class IngredienteListarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao listar os ingredientes:" + erro);
-        alert("Nao foi possível listar os ingredientes");
+        this.itens.set([]);
       },
     });
   }
