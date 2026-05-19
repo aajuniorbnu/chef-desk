@@ -52,7 +52,7 @@ export class IngredienteCadastrarComponent {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar cadastrar o ingrediente:" + erro);
-        alert("Nao foi possível cadastrar o ingrediente");
+        alert("Não foi possível cadastrar o ingrediente");
       },
     });
   }

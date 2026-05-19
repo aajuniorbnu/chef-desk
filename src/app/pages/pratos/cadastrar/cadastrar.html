@@ -4,16 +4,16 @@
     <h2 class="mt-2 text-3xl font-black text-stone-900">Novo prato</h2>
   </div>
   <form class="chef-card grid gap-4 p-5 md:grid-cols-2" (ngSubmit)="cadastrar()">
-    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Categoria</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="categoria" [ngModel]="form().categoria" (ngModelChange)="atualizarCampo('categoria', $event)"></label>
-    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Descricao</span><textarea class="w-full rounded-md border border-orange-200 px-3 py-2" name="descricao" [ngModel]="form().descricao" (ngModelChange)="atualizarCampo('descricao', $event)"></textarea></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Preco</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="preco" [ngModel]="form().preco" (ngModelChange)="atualizarNumero('preco', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Tempo preparo</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="tempoPreparo" [ngModel]="form().tempoPreparo" (ngModelChange)="atualizarNumero('tempoPreparo', $event)"></label>
-    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Imagem URL</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="imagemUrl" [ngModel]="form().imagemUrl" (ngModelChange)="atualizarCampo('imagemUrl', $event)"></label>
-    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">IDs dos ingredientes</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="ingredientesIds" [ngModel]="form().ingredientesIds.join(',')" (ngModelChange)="atualizarIngredientesIds($event)" placeholder="Ex: 1,2,3"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Categoria</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="categoria" [ngModel]="form().categoria" (ngModelChange)="atualizarCampo('categoria', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Descrição</span><textarea class="w-full rounded-md border border-blue-200 px-3 py-2" name="descricao" [ngModel]="form().descricao" (ngModelChange)="atualizarCampo('descricao', $event)"></textarea></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Preço</span><input type="number" class="w-full rounded-md border border-blue-200 px-3 py-2" name="preco" [ngModel]="form().preco" (ngModelChange)="atualizarNumero('preco', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Tempo de preparo</span><input type="number" class="w-full rounded-md border border-blue-200 px-3 py-2" name="tempoPreparo" [ngModel]="form().tempoPreparo" (ngModelChange)="atualizarNumero('tempoPreparo', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Imagem URL</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="imagemUrl" [ngModel]="form().imagemUrl" (ngModelChange)="atualizarCampo('imagemUrl', $event)"></label>
+    <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">IDs dos ingredientes</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="ingredientesIds" [ngModel]="form().ingredientesIds.join(',')" (ngModelChange)="atualizarIngredientesIds($event)" placeholder="Ex: 1,2,3"></label>
     <label class="space-y-1 md:col-span-2">
       <span class="text-sm font-bold">Status</span>
-      <select class="w-full cursor-pointer rounded-md border border-orange-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
+      <select class="w-full cursor-pointer rounded-md border border-blue-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
         <option value="ATIVO">Ativo</option>
         <option value="INATIVO">Inativo</option>
       </select>

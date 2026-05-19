@@ -1,16 +1,16 @@
 <section class="mx-auto max-w-4xl space-y-5">
-  <div><a routerLink="/funcionarios" class="text-sm font-bold text-chef-700">Voltar para funcionarios</a><h2 class="mt-2 text-3xl font-black text-stone-900">Editar funcionario</h2></div>
+  <div><a routerLink="/funcionarios" class="text-sm font-bold text-chef-700">Voltar para funcionários</a><h2 class="mt-2 text-3xl font-black text-stone-900">Editar funcionário</h2></div>
   <form class="chef-card grid gap-4 p-5 md:grid-cols-2" (ngSubmit)="editar()">
-    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">CPF</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="cpf" [ngModel]="form().cpf" (ngModelChange)="atualizarCampo('cpf', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Email</span><input type="email" class="w-full rounded-md border border-orange-200 px-3 py-2" name="email" [ngModel]="form().email" (ngModelChange)="atualizarCampo('email', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Cargo</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="cargo" [ngModel]="form().cargo" (ngModelChange)="atualizarCampo('cargo', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Turno</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="turno" [ngModel]="form().turno" (ngModelChange)="atualizarCampo('turno', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Salario</span><input type="number" class="w-full rounded-md border border-orange-200 px-3 py-2" name="salario" [ngModel]="form().salario" (ngModelChange)="atualizarCampo('salario', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Data admissao</span><input type="date" class="w-full rounded-md border border-orange-200 px-3 py-2" name="dataAdmissao" [ngModel]="form().dataAdmissao" (ngModelChange)="atualizarCampo('dataAdmissao', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">CPF</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="cpf" [ngModel]="form().cpf" (ngModelChange)="atualizarCampo('cpf', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Email</span><input type="email" class="w-full rounded-md border border-blue-200 px-3 py-2" name="email" [ngModel]="form().email" (ngModelChange)="atualizarCampo('email', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Cargo</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="cargo" [ngModel]="form().cargo" (ngModelChange)="atualizarCampo('cargo', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Turno</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="turno" [ngModel]="form().turno" (ngModelChange)="atualizarCampo('turno', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Salário</span><input type="number" class="w-full rounded-md border border-blue-200 px-3 py-2" name="salario" [ngModel]="form().salario" (ngModelChange)="atualizarCampo('salario', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Data de admissão</span><input type="date" class="w-full rounded-md border border-blue-200 px-3 py-2" name="dataAdmissao" [ngModel]="form().dataAdmissao" (ngModelChange)="atualizarCampo('dataAdmissao', $event)"></label>
     <label class="space-y-1">
       <span class="text-sm font-bold">Status</span>
-      <select class="w-full cursor-pointer rounded-md border border-orange-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
+      <select class="w-full cursor-pointer rounded-md border border-blue-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)">
         <option value="ATIVO">Ativo</option>
         <option value="INATIVO">Inativo</option>
       </select>

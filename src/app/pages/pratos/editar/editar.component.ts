@@ -80,7 +80,7 @@ export class PratoEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao carregar o prato:" + erro);
-        alert("Nao foi possível carregar o prato");
+        alert("Não foi possível carregar o prato");
       },
     });
   }
@@ -93,7 +93,7 @@ export class PratoEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar editar o prato:" + erro);
-        alert("Nao foi possível alterar o prato");
+        alert("Não foi possível alterar o prato");
       },
     });
   }

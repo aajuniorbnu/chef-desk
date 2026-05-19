@@ -60,8 +60,8 @@ export class FuncionarioEditarComponent implements OnInit {
         }));
       },
       error: (erro) => {
-        console.error("Ocorreu um erro ao carregar o funcionario:" + erro);
-        alert("Nao foi possível carregar o funcionario");
+        console.error("Ocorreu um erro ao carregar o funcionário:" + erro);
+        alert("Não foi possível carregar o funcionário");
       },
     });
   }
@@ -69,12 +69,12 @@ export class FuncionarioEditarComponent implements OnInit {
   editar() {
     this.funcionarioService.editar(this.id!, this.form()).subscribe({
       next: () => {
-        alert("Funcionario alterado com sucesso");
+        alert("Funcionário alterado com sucesso");
         this.router.navigate(["/funcionarios"]);
       },
       error: (erro) => {
-        console.error("Ocorreu um erro ao tentar editar o funcionario:" + erro);
-        alert("Nao foi possível alterar o funcionario");
+        console.error("Ocorreu um erro ao tentar editar o funcionário:" + erro);
+        alert("Não foi possível alterar o funcionário");
       },
     });
   }

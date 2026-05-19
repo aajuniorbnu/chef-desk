@@ -41,12 +41,12 @@ export class FuncionarioCadastrarComponent {
 
     this.funcionarioService.cadastrar(this.form()).subscribe({
       next: () => {
-        alert("Funcionario cadastrado com sucesso");
+        alert("Funcionário cadastrado com sucesso");
         this.router.navigate(["/funcionarios"]);
       },
       error: (erro) => {
-        console.error("Ocorreu um erro ao tentar cadastrar o funcionario:" + erro);
-        alert("Nao foi possível cadastrar o funcionario");
+        console.error("Ocorreu um erro ao tentar cadastrar o funcionário:" + erro);
+        alert("Não foi possível cadastrar o funcionário");
       },
     });
   }

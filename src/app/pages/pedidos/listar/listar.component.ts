@@ -37,12 +37,12 @@ export class PedidoListarComponent implements OnInit {
 
     this.pedidoService.excluir(id).subscribe({
       next: () => {
-        alert("Pedido excluido com sucesso");
+        alert("Pedido excluído com sucesso");
         this.carregarDados();
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar excluir o pedido:" + erro);
-        alert("Nao foi possível excluir o pedido");
+        alert("Não foi possível excluir o pedido");
       },
     });
   }

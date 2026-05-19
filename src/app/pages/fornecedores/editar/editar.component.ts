@@ -61,7 +61,7 @@ export class FornecedorEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao carregar o fornecedor:" + erro);
-        alert("Nao foi possível carregar o fornecedor");
+        alert("Não foi possível carregar o fornecedor");
       },
     });
   }
@@ -74,7 +74,7 @@ export class FornecedorEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar editar o fornecedor:" + erro);
-        alert("Nao foi possível alterar o fornecedor");
+        alert("Não foi possível alterar o fornecedor");
       },
     });
   }

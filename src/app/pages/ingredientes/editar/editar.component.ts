@@ -65,7 +65,7 @@ export class IngredienteEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao carregar o ingrediente:" + erro);
-        alert("Nao foi possível carregar o ingrediente");
+        alert("Não foi possível carregar o ingrediente");
       },
     });
   }
@@ -78,7 +78,7 @@ export class IngredienteEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar editar o ingrediente:" + erro);
-        alert("Nao foi possível alterar o ingrediente");
+        alert("Não foi possível alterar o ingrediente");
       },
     });
   }

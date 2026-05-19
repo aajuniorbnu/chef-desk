@@ -25,6 +25,11 @@ export class AppComponent {
       iconPath: "M12 2a7 7 0 0 0-7 7c0 4.86 7 13 7 13s7-8.14 7-13a7 7 0 0 0-7-7Zm0 10.5A3.5 3.5 0 1 1 12 5a3.5 3.5 0 0 1 0 7.5Z",
     },
     {
+      titulo: "Custos",
+      rota: "/custos",
+      iconPath: "M4 4h16v4H4V4Zm0 6h7v10H4V10Zm9 0h7v4h-7v-4Zm0 6h7v4h-7v-4Z",
+    },
+    {
       titulo: "Fornecedores",
       rota: "/fornecedores",
       iconPath: "M3 6h11v8h2.5L19 17h2v2h-3a3 3 0 0 1-6 0H8a3 3 0 0 1-6 0H1V8a2 2 0 0 1 2-2Zm13 2v4h2.5L16 8ZM5 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z",
@@ -40,7 +45,7 @@ export class AppComponent {
       iconPath: "M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0Zm-12 9a8 8 0 0 1 16 0v1H4v-1Zm15-10a3 3 0 0 0-2.1-2.86 6 6 0 0 1 0 5.72A3 3 0 0 0 19 10Zm1.5 9H22v-1a6 6 0 0 0-4.1-5.7 6 6 0 0 1 2.6 6.7Z",
     },
     {
-      titulo: "Funcionarios",
+      titulo: "Funcionários",
       rota: "/funcionarios",
       iconPath: "M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-8 9a8 8 0 0 1 16 0v1H4v-1Zm14.5-8.5 1.4 1.4-2.9 2.9-1.4-1.4 2.9-2.9Z",
     },

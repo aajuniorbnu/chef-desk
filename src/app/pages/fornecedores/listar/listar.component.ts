@@ -37,12 +37,12 @@ export class FornecedorListarComponent implements OnInit {
 
     this.fornecedorService.excluir(id).subscribe({
       next: () => {
-        alert("Fornecedor excluido com sucesso");
+        alert("Fornecedor excluído com sucesso");
         this.carregarDados();
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar excluir o fornecedor:" + erro);
-        alert("Nao foi possível excluir o fornecedor");
+        alert("Não foi possível excluir o fornecedor");
       },
     });
   }

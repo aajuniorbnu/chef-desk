@@ -1,10 +1,10 @@
 <section class="mx-auto max-w-3xl space-y-5">
   <div><a routerLink="/clientes" class="text-sm font-bold text-chef-700">Voltar para clientes</a><h2 class="mt-2 text-3xl font-black text-stone-900">Editar cliente</h2></div>
   <form class="chef-card grid gap-4 p-5 md:grid-cols-2" (ngSubmit)="editar()">
-    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Email</span><input type="email" class="w-full rounded-md border border-orange-200 px-3 py-2" name="email" [ngModel]="form().email" (ngModelChange)="atualizarCampo('email', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Telefone</span><input class="w-full rounded-md border border-orange-200 px-3 py-2" name="telefone" [ngModel]="form().telefone" (ngModelChange)="atualizarCampo('telefone', $event)"></label>
-    <label class="space-y-1"><span class="text-sm font-bold">Data nascimento</span><input type="date" class="w-full rounded-md border border-orange-200 px-3 py-2" name="dataNascimento" [ngModel]="form().dataNascimento" (ngModelChange)="atualizarCampo('dataNascimento', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Nome</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="nome" [ngModel]="form().nome" (ngModelChange)="atualizarCampo('nome', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Email</span><input type="email" class="w-full rounded-md border border-blue-200 px-3 py-2" name="email" [ngModel]="form().email" (ngModelChange)="atualizarCampo('email', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Telefone</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="telefone" [ngModel]="form().telefone" (ngModelChange)="atualizarCampo('telefone', $event)"></label>
+    <label class="space-y-1"><span class="text-sm font-bold">Data de nascimento</span><input type="date" class="w-full rounded-md border border-blue-200 px-3 py-2" name="dataNascimento" [ngModel]="form().dataNascimento" (ngModelChange)="atualizarCampo('dataNascimento', $event)"></label>
     <div class="flex justify-end gap-3 md:col-span-2"><a routerLink="/clientes" class="chef-button-secondary">Cancelar</a><button class="chef-button" type="submit">Salvar</button></div>
   </form>
 </section>

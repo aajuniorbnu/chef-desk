@@ -37,12 +37,12 @@ export class ClienteListarComponent implements OnInit {
 
     this.clienteService.excluir(id).subscribe({
       next: () => {
-        alert("Cliente excluido com sucesso");
+        alert("Cliente excluído com sucesso");
         this.carregarDados();
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar excluir o cliente:" + erro);
-        alert("Nao foi possível excluir o cliente");
+        alert("Não foi possível excluir o cliente");
       },
     });
   }

@@ -46,7 +46,7 @@ export class FornecedorCadastrarComponent {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar cadastrar o fornecedor:" + erro);
-        alert("Nao foi possível cadastrar o fornecedor");
+        alert("Não foi possível cadastrar o fornecedor");
       },
     });
   }

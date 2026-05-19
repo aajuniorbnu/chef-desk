@@ -52,7 +52,7 @@ export class ClienteEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao carregar o cliente:" + erro);
-        alert("Nao foi possível carregar o cliente");
+        alert("Não foi possível carregar o cliente");
       },
     });
   }
@@ -65,7 +65,7 @@ export class ClienteEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar editar o cliente:" + erro);
-        alert("Nao foi possível alterar o cliente");
+        alert("Não foi possível alterar o cliente");
       },
     });
   }

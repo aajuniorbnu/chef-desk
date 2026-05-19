@@ -45,7 +45,7 @@ export class PedidoCadastrarComponent {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar cadastrar o pedido:" + erro);
-        alert("Nao foi possível cadastrar o pedido");
+        alert("Não foi possível cadastrar o pedido");
       },
     });
   }

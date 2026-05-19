@@ -37,12 +37,12 @@ export class PratoListarComponent implements OnInit {
 
     this.pratoService.excluir(id).subscribe({
       next: () => {
-        alert("Prato excluido com sucesso");
+        alert("Prato excluído com sucesso");
         this.carregarDados();
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar excluir o prato:" + erro);
-        alert("Nao foi possível excluir o prato");
+        alert("Não foi possível excluir o prato");
       },
     });
   }

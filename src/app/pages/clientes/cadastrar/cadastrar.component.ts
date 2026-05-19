@@ -42,7 +42,7 @@ export class ClienteCadastrarComponent {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar cadastrar o cliente:" + erro);
-        alert("Nao foi possível cadastrar o cliente");
+        alert("Não foi possível cadastrar o cliente");
       },
     });
   }

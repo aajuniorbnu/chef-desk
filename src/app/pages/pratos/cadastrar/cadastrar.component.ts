@@ -65,7 +65,7 @@ export class PratoCadastrarComponent {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar cadastrar o prato:" + erro);
-        alert("Nao foi possível cadastrar o prato");
+        alert("Não foi possível cadastrar o prato");
       },
     });
   }

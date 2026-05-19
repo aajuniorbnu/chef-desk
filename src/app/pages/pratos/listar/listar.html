@@ -2,25 +2,25 @@
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
       <h2 class="text-3xl font-black text-stone-900">Pratos</h2>
-      <p class="mt-1 text-sm text-stone-500">Cardapio, precos e disponibilidade.</p>
+      <p class="mt-1 text-sm text-stone-500">Cardápio, preços e disponibilidade.</p>
     </div>
     <a routerLink="/pratos/cadastrar" class="chef-button">Novo prato</a>
   </div>
 
   <div class="chef-card overflow-hidden">
     <div class="overflow-x-auto">
-      <table class="min-w-full divide-y divide-orange-100 text-left text-sm">
+      <table class="min-w-full divide-y divide-blue-100 text-left text-sm">
         <thead class="bg-chef-50 text-xs uppercase text-stone-500">
           <tr>
             <th class="px-5 py-3 font-black">Nome</th>
             <th class="px-5 py-3 font-black">Categoria</th>
-            <th class="px-5 py-3 font-black">Preco</th>
+            <th class="px-5 py-3 font-black">Preço</th>
             <th class="px-5 py-3 font-black">Tempo</th>
             <th class="px-5 py-3 font-black">Status</th>
-            <th class="px-5 py-3 text-right font-black">Acoes</th>
+            <th class="px-5 py-3 text-right font-black">Ações</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-orange-100 bg-white">
+        <tbody class="divide-y divide-blue-100 bg-white">
           @for (item of itens(); track item.id) {
             <tr>
               <td class="px-5 py-4 font-bold text-stone-900">{{ item.nome }}</td>

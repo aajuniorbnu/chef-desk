@@ -18,12 +18,14 @@ import { PedidoListarComponent } from './pages/pedidos/listar/listar.component';
 import { PratoCadastrarComponent } from './pages/pratos/cadastrar/cadastrar.component';
 import { PratoEditarComponent } from './pages/pratos/editar/editar.component';
 import { PratoListarComponent } from './pages/pratos/listar/listar.component';
+import { CalculadoraCustosComponent } from './pages/custos/calculadora/calculadora.component';
 
 export const routes: Routes = [
   { path: '', component: DashboardComponent },
   { path: 'pratos', component: PratoListarComponent },
   { path: 'pratos/cadastrar', component: PratoCadastrarComponent },
   { path: 'pratos/editar/:id', component: PratoEditarComponent },
+  { path: 'custos', component: CalculadoraCustosComponent },
   { path: 'ingredientes', component: IngredienteListarComponent },
   { path: 'ingredientes/cadastrar', component: IngredienteCadastrarComponent },
   { path: 'ingredientes/editar/:id', component: IngredienteEditarComponent },

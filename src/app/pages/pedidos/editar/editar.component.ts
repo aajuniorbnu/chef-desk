@@ -62,7 +62,7 @@ export class PedidoEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao carregar o pedido:" + erro);
-        alert("Nao foi possível carregar o pedido");
+        alert("Não foi possível carregar o pedido");
       },
     });
   }
@@ -75,7 +75,7 @@ export class PedidoEditarComponent implements OnInit {
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar editar o pedido:" + erro);
-        alert("Nao foi possível alterar o pedido");
+        alert("Não foi possível alterar o pedido");
       },
     });
   }

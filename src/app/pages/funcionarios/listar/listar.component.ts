@@ -24,25 +24,25 @@ export class FuncionarioListarComponent implements OnInit {
         this.itens.set(dados);
       },
       error: (erro) => {
-        console.error("Ocorreu um erro ao listar os funcionarios:" + erro);
+        console.error("Ocorreu um erro ao listar os funcionários:" + erro);
         this.itens.set([]);
       },
     });
   }
 
   excluir(id: number) {
-    if (!confirm("Deseja realmente excluir este funcionario?")) {
+    if (!confirm("Deseja realmente excluir este funcionário?")) {
       return;
     }
 
     this.funcionarioService.excluir(id).subscribe({
       next: () => {
-        alert("Funcionario excluido com sucesso");
+        alert("Funcionário excluído com sucesso");
         this.carregarDados();
       },
       error: (erro) => {
-        console.error("Ocorreu um erro ao tentar excluir o funcionario:" + erro);
-        alert("Nao foi possível excluir o funcionario");
+        console.error("Ocorreu um erro ao tentar excluir o funcionário:" + erro);
+        alert("Não foi possível excluir o funcionário");
       },
     });
   }

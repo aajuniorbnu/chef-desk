@@ -37,12 +37,12 @@ export class IngredienteListarComponent implements OnInit {
 
     this.ingredienteService.excluir(id).subscribe({
       next: () => {
-        alert("Ingrediente excluido com sucesso");
+        alert("Ingrediente excluído com sucesso");
         this.carregarDados();
       },
       error: (erro) => {
         console.error("Ocorreu um erro ao tentar excluir o ingrediente:" + erro);
-        alert("Nao foi possível excluir o ingrediente");
+        alert("Não foi possível excluir o ingrediente");
       },
     });
   }

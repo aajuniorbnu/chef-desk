@@ -10,20 +10,20 @@ import { RouterLink } from '@angular/router';
 export class DashboardComponent {
   indicadores = [
     { titulo: "Pedidos hoje", valor: "48", detalhe: "12 em preparo" },
-    { titulo: "Faturamento", valor: "R$ 8.420", detalhe: "Meta diaria 76%" },
+    { titulo: "Faturamento", valor: "R$ 8.420", detalhe: "Meta diária 76%" },
     { titulo: "Mesas ativas", valor: "18", detalhe: "6 aguardando conta" },
-    { titulo: "Ticket medio", valor: "R$ 92", detalhe: "Alta de 9%" },
+    { titulo: "Ticket médio", valor: "R$ 92", detalhe: "Alta de 9%" },
   ];
 
   atalhos = [
-    { titulo: "Cadastrar prato", rota: "/pratos/cadastrar", descricao: "Atualize o cardapio do dia" },
+    { titulo: "Cadastrar prato", rota: "/pratos/cadastrar", descricao: "Atualize o cardápio do dia" },
     { titulo: "Novo pedido", rota: "/pedidos/cadastrar", descricao: "Registre consumo por mesa" },
     { titulo: "Novo cliente", rota: "/clientes/cadastrar", descricao: "Inclua dados de fidelidade" },
   ];
 
   operacao = [
     { nome: "Cozinha", status: "Em ritmo alto", progresso: "82%" },
-    { nome: "Estoque", status: "Reposicao moderada", progresso: "64%" },
+    { nome: "Estoque", status: "Reposição moderada", progresso: "64%" },
     { nome: "Atendimento", status: "Fila controlada", progresso: "71%" },
   ];
 
@@ -38,15 +38,15 @@ export class DashboardComponent {
   ];
 
   categorias = [
-    { nome: "Pratos principais", valor: "46%", cor: "bg-chef-500" },
-    { nome: "Bebidas", valor: "28%", cor: "bg-orange-300" },
-    { nome: "Sobremesas", valor: "16%", cor: "bg-amber-200" },
-    { nome: "Entradas", valor: "10%", cor: "bg-stone-300" },
+    { nome: "Pratos principais", valor: "46%", cor: "#f47b14" },
+    { nome: "Bebidas", valor: "28%", cor: "#ffbb61" },
+    { nome: "Sobremesas", valor: "16%", cor: "#fde68a" },
+    { nome: "Entradas", valor: "10%", cor: "#d6d3d1" },
   ];
 
   resumoPedidos = [
-    { origem: "Salao", quantidade: 32, total: "R$ 4.960", status: "Aberto" },
+    { origem: "Salão", quantidade: 32, total: "R$ 4.960", status: "Aberto" },
     { origem: "Delivery", quantidade: 11, total: "R$ 1.870", status: "Em rota" },
-    { origem: "Balcao", quantidade: 5, total: "R$ 620", status: "Finalizado" },
+    { origem: "Balcão", quantidade: 5, total: "R$ 620", status: "Finalizado" },
   ];
 }
