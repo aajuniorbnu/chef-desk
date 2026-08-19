@@ -1,3 +1,6 @@
+@if (!auth.isAuthenticated()) {
+  <router-outlet />
+} @else {
 <div class="min-h-screen bg-chef-50">
   <aside class="fixed inset-y-0 left-0 hidden w-64 border-r border-chef-100 bg-white/90 px-5 py-6 shadow-soft lg:block">
     <a routerLink="/" class="block cursor-pointer">
@@ -37,7 +40,11 @@
           }
         </nav>
 
-        <a routerLink="/pedidos/cadastrar" class="chef-button">Novo pedido</a>
+        <div class="flex items-center gap-3">
+          <span class="hidden text-sm font-semibold text-stone-600 sm:inline">{{ auth.userName() }}</span>
+          <a routerLink="/pedidos/cadastrar" class="chef-button">Novo pedido</a>
+          <button type="button" class="chef-button-secondary" (click)="auth.logout()">Sair</button>
+        </div>
       </div>
     </header>
 
@@ -46,3 +53,4 @@
     </main>
   </div>
 </div>
+}

@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   PratoCadastroRequest,
@@ -7,39 +7,40 @@ import {
   PratoResponse,
 } from '../models/prato.model';
 import { StatusAtivo, statusParaAtivo } from '../models/status-ativo.model';
+import { API_BASE_URL } from '../core/api.config';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PratoService {
-  private baseUrl: string = "https://api.franciscosensaulas.com";
+  private readonly baseUrl = inject(API_BASE_URL);
 
   constructor(private httpClient: HttpClient) {}
 
   cadastrar(request: PratoCadastroRequest): Observable<void> {
     return this.httpClient.post<void>(
-      `${this.baseUrl}/api/v1/restaurante/pratos`,
+      `${this.baseUrl}/pratos`,
       this.montarRequestApi(request)
     );
   }
 
   listar(): Observable<PratoResponse[]> {
-    return this.httpClient.get<PratoResponse[]>(`${this.baseUrl}/api/v1/restaurante/pratos`);
+    return this.httpClient.get<PratoResponse[]>(`${this.baseUrl}/pratos`);
   }
 
   obterPorId(id: number): Observable<PratoResponse> {
-    return this.httpClient.get<PratoResponse>(`${this.baseUrl}/api/v1/restaurante/pratos/${id}`);
+    return this.httpClient.get<PratoResponse>(`${this.baseUrl}/pratos/${id}`);
   }
 
   editar(id: number, request: PratoEditarRequest): Observable<void> {
     return this.httpClient.put<void>(
-      `${this.baseUrl}/api/v1/restaurante/pratos/${id}`,
+      `${this.baseUrl}/pratos/${id}`,
       this.montarRequestApi(request)
     );
   }
 
   excluir(id: number): Observable<void> {
-    return this.httpClient.delete<void>(`${this.baseUrl}/api/v1/restaurante/pratos/${id}`);
+    return this.httpClient.delete<void>(`${this.baseUrl}/pratos/${id}`);
   }
 
   private montarRequestApi<T extends { status: StatusAtivo }>(request: T): Omit<T, "status"> & { ativo: boolean } {

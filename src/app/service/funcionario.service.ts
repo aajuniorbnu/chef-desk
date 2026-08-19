@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   FuncionarioCadastroRequest,
@@ -7,43 +7,44 @@ import {
   FuncionarioResponse,
 } from '../models/funcionario.model';
 import { StatusAtivo, statusParaAtivo } from '../models/status-ativo.model';
+import { API_BASE_URL } from '../core/api.config';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FuncionarioService {
-  private baseUrl: string = "https://api.franciscosensaulas.com";
+  private readonly baseUrl = inject(API_BASE_URL);
 
   constructor(private httpClient: HttpClient) {}
 
   cadastrar(request: FuncionarioCadastroRequest): Observable<void> {
     return this.httpClient.post<void>(
-      `${this.baseUrl}/api/v1/restaurante/funcionarios`,
+      `${this.baseUrl}/funcionarios`,
       this.montarRequestApi(request)
     );
   }
 
   listar(): Observable<FuncionarioResponse[]> {
-    return this.httpClient.get<FuncionarioResponse[]>(`${this.baseUrl}/api/v1/restaurante/funcionarios`);
+    return this.httpClient.get<FuncionarioResponse[]>(`${this.baseUrl}/funcionarios`);
   }
 
   listarAtivos(): Observable<FuncionarioResponse[]> {
-    return this.httpClient.get<FuncionarioResponse[]>(`${this.baseUrl}/api/v1/restaurante/funcionarios/ativos`);
+    return this.httpClient.get<FuncionarioResponse[]>(`${this.baseUrl}/funcionarios/ativos`);
   }
 
   obterPorId(id: number): Observable<FuncionarioResponse> {
-    return this.httpClient.get<FuncionarioResponse>(`${this.baseUrl}/api/v1/restaurante/funcionarios/${id}`);
+    return this.httpClient.get<FuncionarioResponse>(`${this.baseUrl}/funcionarios/${id}`);
   }
 
   editar(id: number, request: FuncionarioEditarRequest): Observable<void> {
     return this.httpClient.put<void>(
-      `${this.baseUrl}/api/v1/restaurante/funcionarios/${id}`,
+      `${this.baseUrl}/funcionarios/${id}`,
       this.montarRequestApi(request)
     );
   }
 
   excluir(id: number): Observable<void> {
-    return this.httpClient.delete<void>(`${this.baseUrl}/api/v1/restaurante/funcionarios/${id}`);
+    return this.httpClient.delete<void>(`${this.baseUrl}/funcionarios/${id}`);
   }
 
   private montarRequestApi<T extends { status: StatusAtivo }>(request: T): Omit<T, "status"> & { ativo: boolean } {

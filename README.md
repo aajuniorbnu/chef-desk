@@ -59,6 +59,13 @@ Essa tela é especialmente útil para transformar dados de fornecedores em decis
 - RxJS
 - Tailwind CSS
 - PostCSS
+- Java 21
+- Spring Boot 4.1
+- Spring Security com JWT
+- Spring Data JPA
+- PostgreSQL 18
+- Flyway
+- Docker Compose
 
 ## Identidade Visual
 
@@ -79,6 +86,37 @@ tailwind.config.js   # Paleta, sombras e configuração do Tailwind
 
 ## Como Rodar Localmente
 
+### 1. Configurar os segredos
+
+Copie o modelo de configuração:
+
+```bash
+cp .env.example .env
+```
+
+Gere duas chaves diferentes e coloque os resultados em `JWT_SECRET_BASE64` e
+`DATA_ENCRYPTION_KEY_BASE64`:
+
+```bash
+openssl rand -base64 32
+openssl rand -base64 32
+```
+
+Troque também as senhas de PostgreSQL e administrador. O arquivo `.env` é
+ignorado pelo Git e nunca deve ser enviado ao repositório.
+
+### 2. Iniciar PostgreSQL e API
+
+```bash
+docker compose up --build
+```
+
+A API ficará disponível em `http://127.0.0.1:8080`. O Flyway cria e versiona
+automaticamente todo o esquema do PostgreSQL. O usuário administrador inicial
+usa `BOOTSTRAP_ADMIN_EMAIL` e `BOOTSTRAP_ADMIN_PASSWORD`.
+
+### 3. Iniciar o frontend
+
 Instale as dependências:
 
 ```bash
@@ -97,6 +135,9 @@ Acesse no navegador:
 http://127.0.0.1:4200/
 ```
 
+O servidor Angular encaminha `/api` para a API local por meio de
+`proxy.conf.json`.
+
 ## Build
 
 Para gerar a versão de produção:
@@ -111,18 +152,54 @@ O resultado será gerado em:
 dist/chef-desk
 ```
 
-## Integração Com API
+## Backend e segurança
 
-Os serviços da aplicação consomem a API:
+O backend está em `backend/` e segue uma arquitetura modular, separando os
+domínios de autenticação, clientes, fornecedores, funcionários, ingredientes,
+pratos e pedidos. Controllers cuidam do protocolo HTTP, services concentram as
+regras transacionais, repositories isolam a persistência e DTOs definem os
+contratos validados.
+
+Medidas implementadas:
+
+- senhas armazenadas somente como BCrypt com custo 12;
+- JWT assinado e com validade curta de 15 minutos;
+- bloqueio da conta por 15 minutos após cinco falhas;
+- respostas de login uniformes para reduzir enumeração de usuários;
+- perfis `ADMIN`, `GERENTE` e `OPERADOR` com autorização por endpoint;
+- CPF e CNPJ criptografados com AES-256-GCM e IV aleatório;
+- hashes SHA-256 separados para impedir duplicidade de CPF/CNPJ sem descriptografar;
+- validação de entrada e limites de tamanho em todos os DTOs;
+- CORS limitado às origens configuradas;
+- credenciais e chaves somente por variáveis de ambiente;
+- migrations Flyway e `ddl-auto=validate`, sem alteração automática do schema;
+- chaves estrangeiras, índices e constraints financeiras no PostgreSQL;
+- total do pedido e preços recalculados no servidor, ignorando valores adulterados no cliente;
+- respostas de erro sem stack trace ou detalhes internos.
+
+O token do navegador fica em `sessionStorage`, sendo removido ao fechar a aba ou
+ao expirar. Em uma implantação pública, prefira TLS obrigatório e um provedor
+OpenID Connect com cookies `HttpOnly` ou BFF.
+
+### API
 
 ```text
-https://api.franciscosensaulas.com
+POST /api/v1/auth/login
+GET|POST|PUT|DELETE /api/v1/restaurante/clientes
+GET|POST|PUT|DELETE /api/v1/restaurante/fornecedores
+GET|POST|PUT|DELETE /api/v1/restaurante/funcionarios
+GET|POST|PUT|DELETE /api/v1/restaurante/ingredientes
+GET|POST|PUT|DELETE /api/v1/restaurante/pratos
+GET|POST|PUT|PATCH|DELETE /api/v1/restaurante/pedidos
 ```
 
-Os endpoints estão organizados dentro dos services em:
+Todos os endpoints de negócio exigem `Authorization: Bearer <token>`.
 
-```text
-src/app/service/
+### Executar testes do backend
+
+```bash
+cd backend
+mvn test
 ```
 
 ## Rotas Principais
@@ -155,9 +232,7 @@ src/app/service/
 - Trocar IDs manuais por selects com dados carregados da API.
 - Criar relatórios de margem por prato, categoria e fornecedor.
 - Exibir alertas de estoque mínimo e validade próxima.
-- Incluir autenticação por perfil de usuário.
-- Melhorar pedidos com itens dinâmicos e cálculo automático de total.
 
 ## Sobre O Projeto
 
-ChefDesk é um exercício completo de aplicação administrativa em Angular: CRUDs, rotas, serviços, formulários, dashboard, cálculo de custos e uma camada visual consistente. A proposta é aproximar tecnologia e rotina operacional de restaurante em uma ferramenta simples, clara e expansível.
+ChefDesk é uma aplicação administrativa full stack com Angular, Java/Spring Boot e PostgreSQL: CRUDs, autenticação por perfil, fichas de pratos, pedidos, cálculo de custos e uma camada visual consistente. A proposta é aproximar tecnologia e rotina operacional de restaurante em uma ferramenta simples, segura e expansível.
