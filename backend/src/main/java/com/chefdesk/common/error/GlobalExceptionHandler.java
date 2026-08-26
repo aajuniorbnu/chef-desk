@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import java.time.Instant;
 import java.util.LinkedHashMap;
+import java.util.Objects;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,14 +27,15 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     ResponseEntity<ApiError> business(BusinessException exception, HttpServletRequest request) {
-        return response(HttpStatus.UNPROCESSABLE_ENTITY, exception.getMessage(), request, null);
+        return response(HttpStatus.UNPROCESSABLE_CONTENT, exception.getMessage(), request, null);
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ResponseEntity<ApiError> validation(MethodArgumentNotValidException exception, HttpServletRequest request) {
         var fields = new LinkedHashMap<String, String>();
         exception.getBindingResult().getFieldErrors().forEach(error ->
-                fields.putIfAbsent(error.getField(), error.getDefaultMessage()));
+                fields.putIfAbsent(error.getField(),
+                        Objects.requireNonNullElse(error.getDefaultMessage(), "valor inválido")));
         return response(HttpStatus.BAD_REQUEST, "Dados inválidos", request, fields);
     }
 

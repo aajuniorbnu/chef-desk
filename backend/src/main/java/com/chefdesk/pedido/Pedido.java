@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Entity @Table(name = "pedidos")
 public class Pedido extends AuditableEntity {
@@ -32,10 +33,17 @@ public class Pedido extends AuditableEntity {
         this.observacao = r.observacao() == null || r.observacao().isBlank() ? null : r.observacao().trim();
     }
     public void replaceItems(List<ItemPedido> novosItens) {
+        Objects.requireNonNull(novosItens, "A lista de itens não pode ser nula");
         itens.clear();
-        novosItens.forEach(item -> { item.attachTo(this); itens.add(item); });
-        total = itens.stream().map(ItemPedido::subtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        var novoTotal = BigDecimal.ZERO;
+        for (var itemRecebido : novosItens) {
+            var item = Objects.requireNonNull(itemRecebido, "O pedido não pode conter itens nulos");
+            item.attachTo(this);
+            itens.add(item);
+            var subtotal = Objects.requireNonNull(item.subtotal(), "O subtotal do item não pode ser nulo");
+            novoTotal = novoTotal.add(subtotal);
+        }
+        total = novoTotal;
     }
     public void updateStatus(String status) { this.status = status.trim().toUpperCase(java.util.Locale.ROOT); }
 }
-

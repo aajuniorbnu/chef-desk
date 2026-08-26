@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+COMANDOS_CHEFDESK.txt
 backend/target/
 *.log
 .idea/
