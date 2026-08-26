@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FuncionarioEditarRequest } from '../../../models/funcionario.model';
 import { ativoParaStatus } from '../../../models/status-ativo.model';
 import { FuncionarioService } from '../../../service/funcionario.service';
+import { maskCpf } from '../../../shared/input-masks';
 
 @Component({
   selector: 'app-funcionario-editar',
@@ -38,9 +39,10 @@ export class FuncionarioEditarComponent implements OnInit {
   }
 
   atualizarCampo(campo: keyof FuncionarioEditarRequest, valor: any) {
+    const formattedValue = campo === 'cpf' ? maskCpf(String(valor)) : valor;
     this.form.update((formAtual) => ({
       ...formAtual,
-      [campo]: valor,
+      [campo]: formattedValue,
     }));
   }
 
@@ -50,7 +52,7 @@ export class FuncionarioEditarComponent implements OnInit {
         this.form.update((formAtual) => ({
           ...formAtual,
           nome: dado.nome,
-          cpf: dado.cpf,
+          cpf: maskCpf(dado.cpf),
           email: dado.email,
           cargo: dado.cargo,
           turno: dado.turno,

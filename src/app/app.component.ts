@@ -27,7 +27,7 @@ export class AppComponent {
       iconPath: "M12 2a7 7 0 0 0-7 7c0 4.86 7 13 7 13s7-8.14 7-13a7 7 0 0 0-7-7Zm0 10.5A3.5 3.5 0 1 1 12 5a3.5 3.5 0 0 1 0 7.5Z",
     },
     {
-      titulo: "Custos",
+      titulo: "Fichas técnicas",
       rota: "/custos",
       iconPath: "M4 4h16v4H4V4Zm0 6h7v10H4V10Zm9 0h7v4h-7v-4Zm0 6h7v4h-7v-4Z",
     },

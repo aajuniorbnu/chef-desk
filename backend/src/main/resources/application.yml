@@ -7,6 +7,10 @@ server:
   shutdown: graceful
 
 spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
   application:
     name: chef-desk-api
   datasource:
@@ -62,4 +66,4 @@ chefdesk:
     cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200,http://127.0.0.1:4200}
     bootstrap-admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
     bootstrap-admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
-
+    password-recovery-key: ${PASSWORD_RECOVERY_KEY:}

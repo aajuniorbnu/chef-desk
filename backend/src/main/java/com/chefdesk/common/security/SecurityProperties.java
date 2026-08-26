@@ -10,9 +10,9 @@ public record SecurityProperties(
         String encryptionKeyBase64,
         List<String> corsAllowedOrigins,
         String bootstrapAdminEmail,
-        String bootstrapAdminPassword
+        String bootstrapAdminPassword,
+        String passwordRecoveryKey
 ) {
     public record Jwt(String issuer, String secretBase64, Duration ttl) {
     }
 }
-

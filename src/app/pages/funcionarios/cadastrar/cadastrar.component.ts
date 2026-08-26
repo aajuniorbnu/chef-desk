@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { FuncionarioCadastroRequest } from '../../../models/funcionario.model';
 import { FuncionarioService } from '../../../service/funcionario.service';
+import { maskCpf } from '../../../shared/input-masks';
 
 @Component({
   selector: 'app-funcionario-cadastrar',
@@ -28,9 +29,10 @@ export class FuncionarioCadastrarComponent {
   ) {}
 
   atualizarCampo(campo: keyof FuncionarioCadastroRequest, valor: any) {
+    const formattedValue = campo === 'cpf' ? maskCpf(String(valor)) : valor;
     this.form.update((formAtual) => ({
       ...formAtual,
-      [campo]: valor,
+      [campo]: formattedValue,
     }));
   }
 

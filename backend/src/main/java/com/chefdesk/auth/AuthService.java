@@ -1,5 +1,9 @@
 package com.chefdesk.auth;
 
+import com.chefdesk.common.error.BusinessException;
+import com.chefdesk.common.security.SecurityProperties;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Locale;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -10,12 +14,15 @@ public class AuthService {
     private final UsuarioRepository repository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final SecurityProperties properties;
     private final String dummyPasswordHash;
 
-    public AuthService(UsuarioRepository repository, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthService(UsuarioRepository repository, PasswordEncoder passwordEncoder, JwtService jwtService,
+                       SecurityProperties properties) {
         this.repository = repository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.properties = properties;
         this.dummyPasswordHash = passwordEncoder.encode("constant-time-login-check");
     }
 
@@ -36,5 +43,32 @@ public class AuthService {
 
         usuario.registerSuccess();
         return jwtService.issue(usuario);
+    }
+
+    @Transactional
+    public PasswordRecoveryResponse recoverPassword(PasswordRecoveryRequest request) {
+        if (!validRecoveryKey(request.chaveRecuperacao())) {
+            throw new BusinessException("Chave de recuperação inválida");
+        }
+
+        var email = request.email().trim().toLowerCase(Locale.ROOT);
+        var usuario = repository.findByEmailIgnoreCase(email).orElseGet(() -> {
+            var bootstrapEmail = properties.bootstrapAdminEmail();
+            if (bootstrapEmail != null && email.equals(bootstrapEmail.trim().toLowerCase(Locale.ROOT))) {
+                return new Usuario(email, passwordEncoder.encode(request.novaSenha()), "Administrador", Role.ADMIN);
+            }
+            throw new BusinessException("Usuário não encontrado");
+        });
+        usuario.changePassword(passwordEncoder.encode(request.novaSenha()));
+        repository.save(usuario);
+        return new PasswordRecoveryResponse("Senha alterada com sucesso. Você já pode entrar.");
+    }
+
+    private boolean validRecoveryKey(String providedKey) {
+        var configuredKey = properties.passwordRecoveryKey();
+        if (configuredKey == null || configuredKey.length() < 16) return false;
+        return MessageDigest.isEqual(
+                configuredKey.getBytes(StandardCharsets.UTF_8),
+                providedKey.getBytes(StandardCharsets.UTF_8));
     }
 }

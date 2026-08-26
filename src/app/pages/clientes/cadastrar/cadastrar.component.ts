@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ClienteCadastroRequest } from '../../../models/cliente.model';
 import { ClienteService } from '../../../service/cliente.service';
+import { maskPhone } from '../../../shared/input-masks';
 
 @Component({
   selector: 'app-cliente-cadastrar',
@@ -24,9 +25,10 @@ export class ClienteCadastrarComponent {
   ) {}
 
   atualizarCampo(campo: keyof ClienteCadastroRequest, valor: any) {
+    const formattedValue = campo === 'telefone' ? maskPhone(String(valor)) : valor;
     this.form.update((formAtual) => ({
       ...formAtual,
-      [campo]: valor,
+      [campo]: formattedValue,
     }));
   }
 

@@ -11,3 +11,12 @@ export interface LoginResponse {
   role: 'ADMIN' | 'GERENTE' | 'OPERADOR';
 }
 
+export interface PasswordRecoveryRequest {
+  email: string;
+  chaveRecuperacao: string;
+  novaSenha: string;
+}
+
+export interface PasswordRecoveryResponse {
+  mensagem: string;
+}

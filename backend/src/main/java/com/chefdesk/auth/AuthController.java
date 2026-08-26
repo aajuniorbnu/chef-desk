@@ -23,5 +23,11 @@ public class AuthController {
                 .cacheControl(CacheControl.noStore())
                 .body(service.login(request));
     }
-}
 
+    @PostMapping("/password-recovery")
+    ResponseEntity<PasswordRecoveryResponse> recoverPassword(@Valid @RequestBody PasswordRecoveryRequest request) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(service.recoverPassword(request));
+    }
+}

@@ -75,5 +75,9 @@ public class Usuario extends AuditableEntity {
         failedLoginAttempts = 0;
         lockedUntil = null;
     }
-}
 
+    public void changePassword(String newPasswordHash) {
+        passwordHash = newPasswordHash;
+        registerSuccess();
+    }
+}

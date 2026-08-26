@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ClienteEditarRequest } from '../../../models/cliente.model';
 import { ClienteService } from '../../../service/cliente.service';
+import { maskPhone } from '../../../shared/input-masks';
 
 @Component({
   selector: 'app-cliente-editar',
@@ -33,9 +34,10 @@ export class ClienteEditarComponent implements OnInit {
   }
 
   atualizarCampo(campo: keyof ClienteEditarRequest, valor: any) {
+    const formattedValue = campo === 'telefone' ? maskPhone(String(valor)) : valor;
     this.form.update((formAtual) => ({
       ...formAtual,
-      [campo]: valor,
+      [campo]: formattedValue,
     }));
   }
 
@@ -46,7 +48,7 @@ export class ClienteEditarComponent implements OnInit {
           ...formAtual,
           nome: dado.nome,
           email: dado.email,
-          telefone: dado.telefone,
+          telefone: maskPhone(dado.telefone),
           dataNascimento: dado.dataNascimento,
         }));
       },

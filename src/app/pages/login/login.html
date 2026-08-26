@@ -1,32 +1,107 @@
-<section class="flex min-h-screen items-center justify-center bg-chef-50 px-4 py-10">
-  <div class="chef-card w-full max-w-md p-7">
-    <p class="text-xs font-bold uppercase tracking-[0.18em] text-chef-600">ChefDesk</p>
-    <h1 class="mt-2 text-3xl font-black text-stone-900">Acesso seguro</h1>
-    <p class="mt-2 text-sm text-stone-500">Entre com a conta criada na inicialização da API.</p>
+<main class="relative min-h-screen overflow-hidden bg-slate-950">
+  <img src="assets/login-chefdesk.jpg" alt="Mesa de restaurante com prato preparado" class="absolute inset-0 size-full object-cover object-center">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/20"></div>
 
-    @if (erro()) {
-      <div role="alert" class="mt-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
-        {{ erro() }}
+  <section class="relative z-10 flex min-h-screen items-center px-5 py-10 sm:px-10 lg:px-16">
+    <div class="w-full max-w-md rounded-3xl border border-white/15 bg-white/95 p-7 shadow-2xl backdrop-blur sm:p-9">
+      <div class="flex items-center gap-3">
+        <img src="assets/chefdesk-logo-display.png" alt="Logo ChefDesk" class="size-14 rounded-2xl object-contain">
+        <div>
+          <p class="text-xl font-black text-chef-900">ChefDesk</p>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-chef-600">Gestão inteligente</p>
+        </div>
       </div>
-    }
 
-    <form class="mt-6 space-y-4" (ngSubmit)="entrar()">
-      <label class="block space-y-1">
-        <span class="text-sm font-bold text-stone-700">Email</span>
-        <input type="email" name="email" autocomplete="username" required maxlength="254"
-               class="w-full rounded-md border border-blue-200 px-3 py-2"
-               [(ngModel)]="email">
-      </label>
-      <label class="block space-y-1">
-        <span class="text-sm font-bold text-stone-700">Senha</span>
-        <input type="password" name="senha" autocomplete="current-password" required minlength="8" maxlength="128"
-               class="w-full rounded-md border border-blue-200 px-3 py-2"
-               [(ngModel)]="senha">
-      </label>
-      <button class="chef-button w-full" type="submit" [disabled]="carregando()">
-        {{ carregando() ? 'Entrando...' : 'Entrar' }}
-      </button>
-    </form>
-  </div>
-</section>
+      <h1 class="mt-8 text-3xl font-black tracking-tight text-stone-900">Bem-vindo de volta</h1>
+      <p class="mt-2 text-sm leading-6 text-stone-500">Acesse sua operação, acompanhe pedidos e mantenha cada ficha técnica sob controle.</p>
 
+      @if (erro()) {
+        <div role="alert" class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+          {{ erro() }}
+        </div>
+      }
+
+      <form class="mt-7 space-y-5" (ngSubmit)="entrar()" #loginForm="ngForm">
+        <label class="block space-y-2">
+          <span class="text-sm font-bold text-stone-700">E-mail</span>
+          <input type="email" name="email" autocomplete="username" required maxlength="254" email
+                 placeholder="voce@restaurante.com"
+                 class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 outline-none transition focus:border-chef-500 focus:ring-4 focus:ring-chef-100"
+                 [(ngModel)]="email">
+        </label>
+        <label class="block space-y-2">
+          <span class="text-sm font-bold text-stone-700">Senha</span>
+          <div class="relative">
+            <input [type]="mostrarSenha() ? 'text' : 'password'" name="senha" autocomplete="current-password" required minlength="8" maxlength="128"
+                   placeholder="Sua senha"
+                   class="w-full rounded-xl border border-stone-200 bg-white px-4 py-3 pr-20 outline-none transition focus:border-chef-500 focus:ring-4 focus:ring-chef-100"
+                   [(ngModel)]="senha">
+            <button type="button" class="absolute inset-y-0 right-3 text-sm font-bold text-chef-700" (click)="alternarSenha()">
+              {{ mostrarSenha() ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+        </label>
+        <button class="chef-button min-h-12 w-full rounded-xl" type="submit" [disabled]="loginForm.invalid || carregando()">
+          {{ carregando() ? 'Entrando...' : 'Entrar no ChefDesk' }}
+        </button>
+        <button type="button" class="w-full text-center text-sm font-bold text-chef-700 transition hover:text-chef-900" (click)="abrirRecuperacao()">
+          Esqueci minha senha
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-xs text-stone-400">Acesso protegido e exclusivo para a equipe do restaurante.</p>
+    </div>
+  </section>
+
+  @if (modalRecuperacaoAberto()) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 px-4 py-8 backdrop-blur-sm" (click)="fecharRecuperacao()">
+      <section role="dialog" aria-modal="true" aria-labelledby="titulo-recuperacao" class="max-h-full w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8" (click)="$event.stopPropagation()">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.16em] text-chef-600">Acesso local protegido</p>
+            <h2 id="titulo-recuperacao" class="mt-2 text-2xl font-black text-stone-900">Recuperar senha</h2>
+            <p class="mt-2 text-sm leading-6 text-stone-500">Use a chave <strong>PASSWORD_RECOVERY_KEY</strong> configurada no arquivo <strong>.env</strong>.</p>
+          </div>
+          <button type="button" aria-label="Fechar" class="rounded-full bg-stone-100 px-3 py-2 font-bold text-stone-600 hover:bg-stone-200" (click)="fecharRecuperacao()">✕</button>
+        </div>
+
+        @if (erroRecuperacao()) {
+          <div role="alert" class="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{{ erroRecuperacao() }}</div>
+        }
+        @if (sucessoRecuperacao()) {
+          <div role="status" class="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">{{ sucessoRecuperacao() }}</div>
+        }
+
+        @if (!sucessoRecuperacao()) {
+          <form class="mt-6 space-y-4" (ngSubmit)="recuperarSenha()" #recoveryForm="ngForm">
+            <label class="block space-y-1">
+              <span class="text-sm font-bold text-stone-700">E-mail do administrador</span>
+              <input type="email" name="emailRecuperacao" autocomplete="email" required email maxlength="254" class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-chef-500 focus:ring-4 focus:ring-chef-100" [(ngModel)]="emailRecuperacao">
+            </label>
+            <label class="block space-y-1">
+              <span class="text-sm font-bold text-stone-700">Chave de recuperação</span>
+              <input type="password" name="chaveRecuperacao" autocomplete="off" required minlength="16" maxlength="128" class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-chef-500 focus:ring-4 focus:ring-chef-100" [(ngModel)]="chaveRecuperacao">
+            </label>
+            <label class="block space-y-1">
+              <span class="text-sm font-bold text-stone-700">Nova senha forte</span>
+              <input type="password" name="novaSenha" autocomplete="new-password" required minlength="12" maxlength="128" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])\S{12,128}" class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-chef-500 focus:ring-4 focus:ring-chef-100" [(ngModel)]="novaSenha">
+              <span class="block text-xs text-stone-500">Mínimo de 12 caracteres, com maiúscula, minúscula, número e símbolo.</span>
+            </label>
+            <label class="block space-y-1">
+              <span class="text-sm font-bold text-stone-700">Confirmar nova senha</span>
+              <input type="password" name="confirmarSenha" autocomplete="new-password" required minlength="12" maxlength="128" class="w-full rounded-xl border border-stone-200 px-4 py-3 outline-none focus:border-chef-500 focus:ring-4 focus:ring-chef-100" [(ngModel)]="confirmarSenha">
+            </label>
+            <div class="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+              <button type="button" class="chef-button-secondary rounded-xl" (click)="fecharRecuperacao()">Cancelar</button>
+              <button type="submit" class="chef-button min-h-11 rounded-xl" [disabled]="recoveryForm.invalid || recuperando()">
+                {{ recuperando() ? 'Alterando...' : 'Alterar senha' }}
+              </button>
+            </div>
+          </form>
+        } @else {
+          <button type="button" class="chef-button mt-6 w-full rounded-xl" (click)="fecharRecuperacao()">Voltar ao login</button>
+        }
+      </section>
+    </div>
+  }
+</main>

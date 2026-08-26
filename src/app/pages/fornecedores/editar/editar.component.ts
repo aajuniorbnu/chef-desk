@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FornecedorEditarRequest } from '../../../models/fornecedor.model';
 import { ativoParaStatus } from '../../../models/status-ativo.model';
 import { FornecedorService } from '../../../service/fornecedor.service';
+import { maskCnpj, maskPhone } from '../../../shared/input-masks';
 
 @Component({
   selector: 'app-fornecedor-editar',
@@ -38,9 +39,12 @@ export class FornecedorEditarComponent implements OnInit {
   }
 
   atualizarCampo(campo: keyof FornecedorEditarRequest, valor: any) {
+    const formattedValue = campo === 'cnpj'
+      ? maskCnpj(String(valor))
+      : campo === 'telefone' ? maskPhone(String(valor)) : valor;
     this.form.update((formAtual) => ({
       ...formAtual,
-      [campo]: valor,
+      [campo]: formattedValue,
     }));
   }
 
@@ -50,9 +54,9 @@ export class FornecedorEditarComponent implements OnInit {
         this.form.update((formAtual) => ({
           ...formAtual,
           nome: dado.nome,
-          cnpj: dado.cnpj,
+          cnpj: maskCnpj(dado.cnpj),
           email: dado.email,
-          telefone: dado.telefone,
+          telefone: maskPhone(dado.telefone),
           cidade: dado.cidade,
           estado: dado.estado,
           categoria: dado.categoria,

@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { FornecedorCadastroRequest } from '../../../models/fornecedor.model';
 import { FornecedorService } from '../../../service/fornecedor.service';
+import { maskCnpj, maskPhone } from '../../../shared/input-masks';
 
 @Component({
   selector: 'app-fornecedor-cadastrar',
@@ -28,9 +29,12 @@ export class FornecedorCadastrarComponent {
   ) {}
 
   atualizarCampo(campo: keyof FornecedorCadastroRequest, valor: any) {
+    const formattedValue = campo === 'cnpj'
+      ? maskCnpj(String(valor))
+      : campo === 'telefone' ? maskPhone(String(valor)) : valor;
     this.form.update((formAtual) => ({
       ...formAtual,
-      [campo]: valor,
+      [campo]: formattedValue,
     }));
   }
 

@@ -1,6 +1,7 @@
 package com.chefdesk.auth;
 
 import com.chefdesk.common.security.SecurityProperties;
+import com.chefdesk.common.security.PasswordPolicy;
 import java.util.Locale;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,8 +34,8 @@ public class AdminBootstrap implements ApplicationRunner {
             LOGGER.warn("Administrador inicial não criado: configure BOOTSTRAP_ADMIN_EMAIL e BOOTSTRAP_ADMIN_PASSWORD");
             return;
         }
-        if (password.length() < 12) {
-            throw new IllegalStateException("BOOTSTRAP_ADMIN_PASSWORD deve ter pelo menos 12 caracteres");
+        if (!PasswordPolicy.isStrong(password)) {
+            throw new IllegalStateException("BOOTSTRAP_ADMIN_PASSWORD " + PasswordPolicy.requirements());
         }
         var normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
         if (!repository.existsByEmailIgnoreCase(normalizedEmail)) {
@@ -43,4 +44,3 @@ public class AdminBootstrap implements ApplicationRunner {
         }
     }
 }
-

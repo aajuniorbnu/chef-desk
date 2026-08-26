@@ -16,6 +16,15 @@ export class LoginComponent {
   senha = '';
   carregando = signal(false);
   erro = signal('');
+  mostrarSenha = signal(false);
+  modalRecuperacaoAberto = signal(false);
+  recuperando = signal(false);
+  erroRecuperacao = signal('');
+  sucessoRecuperacao = signal('');
+  emailRecuperacao = '';
+  chaveRecuperacao = '';
+  novaSenha = '';
+  confirmarSenha = '';
 
   constructor(
     private readonly auth: AuthService,
@@ -41,5 +50,51 @@ export class LoginComponent {
         },
       });
   }
-}
 
+  alternarSenha(): void {
+    this.mostrarSenha.update((value) => !value);
+  }
+
+  abrirRecuperacao(): void {
+    this.emailRecuperacao = this.email.trim();
+    this.erroRecuperacao.set('');
+    this.sucessoRecuperacao.set('');
+    this.modalRecuperacaoAberto.set(true);
+  }
+
+  fecharRecuperacao(): void {
+    if (this.recuperando()) return;
+    this.modalRecuperacaoAberto.set(false);
+  }
+
+  recuperarSenha(): void {
+    if (this.recuperando()) return;
+    if (this.novaSenha !== this.confirmarSenha) {
+      this.erroRecuperacao.set('As senhas não coincidem.');
+      return;
+    }
+    this.recuperando.set(true);
+    this.erroRecuperacao.set('');
+    this.sucessoRecuperacao.set('');
+    this.auth.recoverPassword({
+      email: this.emailRecuperacao.trim(),
+      chaveRecuperacao: this.chaveRecuperacao,
+      novaSenha: this.novaSenha,
+    }).pipe(finalize(() => this.recuperando.set(false)))
+      .subscribe({
+        next: (response) => {
+          this.sucessoRecuperacao.set(response.mensagem);
+          this.email = this.emailRecuperacao.trim();
+          this.senha = '';
+          this.chaveRecuperacao = '';
+          this.novaSenha = '';
+          this.confirmarSenha = '';
+        },
+        error: (error: HttpErrorResponse) => {
+          this.erroRecuperacao.set(error.status === 0
+            ? 'API indisponível. Inicie o backend e tente novamente.'
+            : error.error?.message || 'Não foi possível recuperar a senha.');
+        },
+      });
+  }
+}
