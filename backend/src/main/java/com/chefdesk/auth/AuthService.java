@@ -64,6 +64,27 @@ public class AuthService {
         return new PasswordRecoveryResponse("Senha alterada com sucesso. Você já pode entrar.");
     }
 
+    @Transactional
+    public RegisterResponse register(RegisterRequest request) {
+        if (!validRecoveryKey(request.chaveCadastro())) {
+            throw new BusinessException("Chave de cadastro inválida");
+        }
+
+        var email = request.email().trim().toLowerCase(Locale.ROOT);
+        if (repository.existsByEmailIgnoreCase(email)) {
+            throw new BusinessException("Já existe um usuário cadastrado com este e-mail");
+        }
+
+        var usuario = new Usuario(
+                email,
+                passwordEncoder.encode(request.senha()),
+                request.nome().trim(),
+                Role.ADMIN
+        );
+        repository.save(usuario);
+        return new RegisterResponse("Usuário criado com sucesso. Você já pode entrar.");
+    }
+
     private boolean validRecoveryKey(String providedKey) {
         var configuredKey = properties.passwordRecoveryKey();
         if (configuredKey == null || configuredKey.length() < 16) return false;

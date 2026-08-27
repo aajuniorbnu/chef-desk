@@ -2,7 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
-import { LoginRequest, LoginResponse, PasswordRecoveryRequest, PasswordRecoveryResponse } from './auth.model';
+import {
+  LoginRequest,
+  LoginResponse,
+  PasswordRecoveryRequest,
+  PasswordRecoveryResponse,
+  RegisterRequest,
+  RegisterResponse,
+} from './auth.model';
 
 const SESSION_KEY = 'chefdesk.auth';
 
@@ -33,6 +40,10 @@ export class AuthService {
 
   recoverPassword(request: PasswordRecoveryRequest): Observable<PasswordRecoveryResponse> {
     return this.http.post<PasswordRecoveryResponse>('/api/v1/auth/password-recovery', request);
+  }
+
+  register(request: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>('/api/v1/auth/register', request);
   }
 
   token(): string | null {

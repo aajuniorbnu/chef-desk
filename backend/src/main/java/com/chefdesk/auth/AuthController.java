@@ -30,4 +30,11 @@ public class AuthController {
                 .cacheControl(CacheControl.noStore())
                 .body(service.recoverPassword(request));
     }
+
+    @PostMapping("/register")
+    ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest request) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(service.register(request));
+    }
 }

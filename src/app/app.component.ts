@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from './core/auth/auth.service';
 
@@ -10,6 +10,12 @@ import { AuthService } from './core/auth/auth.service';
 })
 export class AppComponent {
   constructor(readonly auth: AuthService) {}
+  sidebarRecolhida = signal(false);
+
+  alternarSidebar(): void {
+    this.sidebarRecolhida.update((recolhida) => !recolhida);
+  }
+
   menu = [
     {
       titulo: "Dashboard",

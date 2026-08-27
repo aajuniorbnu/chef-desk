@@ -20,3 +20,14 @@ export interface PasswordRecoveryRequest {
 export interface PasswordRecoveryResponse {
   mensagem: string;
 }
+
+export interface RegisterRequest {
+  nome: string;
+  email: string;
+  senha: string;
+  chaveCadastro: string;
+}
+
+export interface RegisterResponse {
+  mensagem: string;
+}

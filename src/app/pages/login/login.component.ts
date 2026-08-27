@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { finalize, switchMap } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 
 @Component({
@@ -16,6 +16,7 @@ export class LoginComponent {
   senha = '';
   carregando = signal(false);
   erro = signal('');
+  aviso = signal('');
   mostrarSenha = signal(false);
   modalRecuperacaoAberto = signal(false);
   recuperando = signal(false);
@@ -25,6 +26,14 @@ export class LoginComponent {
   chaveRecuperacao = '';
   novaSenha = '';
   confirmarSenha = '';
+  modalCadastroAberto = signal(false);
+  cadastrando = signal(false);
+  erroCadastro = signal('');
+  nomeCadastro = '';
+  emailCadastro = '';
+  senhaCadastro = '';
+  confirmarSenhaCadastro = '';
+  chaveCadastro = '';
 
   constructor(
     private readonly auth: AuthService,
@@ -33,10 +42,21 @@ export class LoginComponent {
   ) {}
 
   entrar(): void {
-    if (!this.email.trim() || this.senha.length < 8 || this.carregando()) return;
+    if (this.carregando()) return;
+    const email = this.email.trim();
+    const senha = this.senha.trim();
+    if (!email) {
+      this.erro.set('Informe o e-mail para entrar.');
+      return;
+    }
+    if (senha.length < 8) {
+      this.erro.set('Informe uma senha com pelo menos 8 caracteres.');
+      return;
+    }
     this.carregando.set(true);
     this.erro.set('');
-    this.auth.login({ email: this.email.trim(), senha: this.senha })
+    this.aviso.set('');
+    this.auth.login({ email, senha })
       .pipe(finalize(() => this.carregando.set(false)))
       .subscribe({
         next: () => {
@@ -94,6 +114,51 @@ export class LoginComponent {
           this.erroRecuperacao.set(error.status === 0
             ? 'API indisponível. Inicie o backend e tente novamente.'
             : error.error?.message || 'Não foi possível recuperar a senha.');
+        },
+      });
+  }
+
+  abrirCadastro(): void {
+    this.erroCadastro.set('');
+    this.modalCadastroAberto.set(true);
+  }
+
+  fecharCadastro(): void {
+    if (this.cadastrando()) return;
+    this.modalCadastroAberto.set(false);
+  }
+
+  cadastrarUsuario(): void {
+    if (this.cadastrando()) return;
+    const nome = this.nomeCadastro.trim();
+    const email = this.emailCadastro.trim();
+    const senha = this.senhaCadastro.trim();
+    if (!nome || !email) {
+      this.erroCadastro.set('Informe o nome e o e-mail.');
+      return;
+    }
+    if (senha !== this.confirmarSenhaCadastro.trim()) {
+      this.erroCadastro.set('As senhas não coincidem.');
+      return;
+    }
+
+    this.cadastrando.set(true);
+    this.erroCadastro.set('');
+    this.auth.register({ nome, email, senha, chaveCadastro: this.chaveCadastro.trim() })
+      .pipe(switchMap(() => this.auth.login({ email, senha })))
+      .pipe(finalize(() => this.cadastrando.set(false)))
+      .subscribe({
+        next: () => {
+          this.modalCadastroAberto.set(false);
+          this.nomeCadastro = '';
+          this.emailCadastro = '';
+          this.senhaCadastro = '';
+          this.confirmarSenhaCadastro = '';
+          this.chaveCadastro = '';
+          void this.router.navigateByUrl('/');
+        },
+        error: (error: HttpErrorResponse) => {
+          this.erroCadastro.set(error.error?.message || 'Não foi possível criar o usuário.');
         },
       });
   }

@@ -2,14 +2,28 @@
   <router-outlet />
 } @else {
 <div class="min-h-screen bg-chef-50">
-  <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-chef-100 bg-white/95 px-5 py-6 shadow-soft lg:block">
-    <a routerLink="/" class="flex cursor-pointer items-center gap-3">
+  <aside class="fixed inset-y-0 left-0 z-30 hidden border-r border-chef-100 bg-white/95 px-3 py-6 shadow-soft transition-all duration-200 lg:block {{ sidebarRecolhida() ? 'w-20' : 'w-64' }}">
+    <a routerLink="/" class="flex cursor-pointer items-center gap-3 px-2">
       <img src="assets/chefdesk-logo-display.png" alt="Logo ChefDesk" class="size-12 rounded-xl object-contain">
-      <div>
-        <p class="text-base font-black text-chef-900">ChefDesk</p>
-        <p class="text-xs font-semibold text-stone-500">Gestão do restaurante</p>
-      </div>
+      @if (!sidebarRecolhida()) {
+        <div>
+          <p class="text-base font-black text-chef-900">ChefDesk</p>
+          <p class="text-xs font-semibold text-stone-500">Gestão do restaurante</p>
+        </div>
+      }
     </a>
+
+    <button
+      type="button"
+      class="absolute -right-3 top-20 flex size-7 items-center justify-center rounded-full border border-chef-200 bg-white text-chef-700 shadow-sm transition hover:bg-chef-50"
+      [attr.aria-label]="sidebarRecolhida() ? 'Expandir menu lateral' : 'Recolher menu lateral'"
+      [attr.title]="sidebarRecolhida() ? 'Expandir menu' : 'Recolher menu'"
+      (click)="alternarSidebar()"
+    >
+      <svg class="size-4 transition-transform" [class.rotate-180]="sidebarRecolhida()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+        <path d="m15 18-6-6 6-6"></path>
+      </svg>
+    </button>
 
     <nav class="mt-9 space-y-1">
       @for (item of menu; track item.rota) {
@@ -18,33 +32,28 @@
           routerLinkActive="bg-chef-100 text-chef-900"
           [routerLinkActiveOptions]="{ exact: item.rota === '/' }"
           class="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 text-sm font-semibold text-stone-600 transition hover:bg-chef-100 hover:text-chef-900"
+          [attr.title]="sidebarRecolhida() ? item.titulo : null"
         >
           <svg class="size-5 shrink-0 text-chef-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path [attr.d]="item.iconPath"></path>
           </svg>
-          {{ item.titulo }}
+          @if (!sidebarRecolhida()) {
+            <span>{{ item.titulo }}</span>
+          }
         </a>
       }
     </nav>
   </aside>
 
-  <div class="lg:pl-64">
-    <header class="fixed left-0 right-0 top-0 z-20 border-b border-chef-100 bg-chef-50/95 px-4 py-3 shadow-sm backdrop-blur md:px-8 lg:left-64">
+  <div class="transition-all duration-200 {{ sidebarRecolhida() ? 'lg:pl-20' : 'lg:pl-64' }}">
+    <header class="fixed left-0 right-0 top-0 z-20 border-b border-chef-100 bg-chef-50/95 px-4 py-3 shadow-sm backdrop-blur transition-all duration-200 md:px-8 {{ sidebarRecolhida() ? 'lg:left-20' : 'lg:left-64' }}">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
         <a routerLink="/" class="flex cursor-pointer items-center gap-2 lg:hidden">
           <img src="assets/chefdesk-logo-display.png" alt="Logo ChefDesk" class="size-10 rounded-lg object-contain">
           <p class="text-lg font-black text-chef-900">ChefDesk</p>
         </a>
 
-        <nav class="hidden flex-wrap items-center gap-2 lg:flex">
-          @for (item of menu.slice(1, 5); track item.rota) {
-            <a [routerLink]="item.rota" class="chef-button-secondary">
-              {{ item.titulo }}
-            </a>
-          }
-        </nav>
-
-        <div class="flex items-center gap-3">
+        <div class="ml-auto flex items-center gap-3">
           <span class="hidden text-sm font-semibold text-stone-600 sm:inline">{{ auth.userName() }}</span>
           <a routerLink="/pedidos/cadastrar" class="chef-button">Novo pedido</a>
           <button type="button" class="chef-button-secondary" (click)="auth.logout()">Sair</button>
