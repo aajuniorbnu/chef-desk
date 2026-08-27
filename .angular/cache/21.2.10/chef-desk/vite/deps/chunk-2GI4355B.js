@@ -1,17 +1,17 @@
 import {
+  withHttpTransferCache
+} from "./chunk-XSWNMWT6.js";
+import {
   CommonModule,
   PLATFORM_BROWSER_ID
-} from "./chunk-CJPXFIOZ.js";
-import {
-  withHttpTransferCache
-} from "./chunk-WUFWIN7E.js";
+} from "./chunk-MXZ57FCU.js";
 import {
   DomAdapter,
   XhrFactory,
   getDOM,
   parseCookieValue,
   setRootDomAdapter
-} from "./chunk-WLLOJYSQ.js";
+} from "./chunk-3MQ6PLFQ.js";
 import {
   APP_ID,
   ApplicationModule,
@@ -1751,4 +1751,4 @@ export {
   provideClientHydration,
   VERSION
 };
-//# sourceMappingURL=chunk-ENII7DJK.js.map
+//# sourceMappingURL=chunk-2GI4355B.js.map
