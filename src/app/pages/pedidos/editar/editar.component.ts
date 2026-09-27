@@ -17,6 +17,7 @@ export class PedidoEditarComponent implements OnInit {
     clienteId: 0,
     funcionarioId: 0,
     mesa: 0,
+    delivery: false,
     status: "",
     itens: [],
     total: 0,
@@ -92,6 +93,7 @@ export class PedidoEditarComponent implements OnInit {
           funcionarioId: dado.funcionarioId,
           mesa: dado.mesa ?? 0,
           status: dado.status,
+          delivery: dado.delivery ?? false,
           itens: dado.itens.map((item) => ({
             pratoId: item.pratoId,
             quantidade: item.quantidade,

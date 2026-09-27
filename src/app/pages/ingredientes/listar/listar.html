@@ -16,7 +16,8 @@
             <th class="px-5 py-3 font-black">Quantidade</th>
             <th class="px-5 py-3 font-black">Estoque mínimo</th>
             <th class="px-5 py-3 font-black">Fornecedor</th>
-            <th class="px-5 py-3 font-black">Preço</th>
+            <th class="px-5 py-3 font-black">Último custo / unidade</th>
+            <th class="px-5 py-3 font-black">Média dos fornecedores</th>
             <th class="px-5 py-3 text-right font-black">Ações</th>
           </tr>
         </thead>
@@ -27,9 +28,12 @@
               <td class="px-5 py-4 text-stone-600">{{ item.quantidade }} {{ item.unidade }}</td>
               <td class="px-5 py-4 text-stone-600">{{ item.estoqueMinimo }}</td>
               <td class="px-5 py-4 text-stone-600">{{ item.fornecedorNome }}</td>
-              <td class="px-5 py-4 text-stone-600">R$ {{ item.preco }}</td>
+              <td class="px-5 py-4 text-stone-600">{{ item.custoUnitarioAtual | currency:'BRL' }} / {{ item.unidade }}
+                <p class="text-xs">{{ item.fornecedorUltimaCompra || 'Preço cadastrado (sem compras recebidas)' }} {{ item.dataUltimaCompra | date:'dd/MM/yyyy' }}</p></td>
+              <td class="px-5 py-4 text-stone-600">{{ item.mediaFornecedores === null ? 'Sem compras recebidas' : (item.mediaFornecedores | currency:'BRL') }}</td>
               <td class="px-5 py-4">
                 <div class="flex justify-end gap-2">
+                  <button type="button" class="chef-button-secondary" (click)="abrirCompras(item)">Compras</button>
                   <a [routerLink]="['/ingredientes/editar', item.id]" class="chef-button-secondary">Editar</a>
                   <button type="button" class="chef-button-secondary" (click)="excluir(item.id)">Excluir</button>
                 </div>
@@ -37,7 +41,7 @@
             </tr>
           } @empty {
             <tr>
-              <td colspan="6" class="px-5 py-8 text-center text-stone-500">Nenhum ingrediente encontrado.</td>
+              <td colspan="7" class="px-5 py-8 text-center text-stone-500">Nenhum ingrediente encontrado.</td>
             </tr>
           }
         </tbody>
@@ -45,3 +49,34 @@
     </div>
   </div>
 </section>
+
+@if (selecionado(); as item) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+    <section role="dialog" aria-modal="true" aria-labelledby="titulo-compras" class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white p-6">
+      <div class="flex justify-between gap-4">
+        <h2 id="titulo-compras" class="text-xl font-black">Compras de {{ item.nome }}</h2>
+        <button type="button" class="chef-button-secondary" [disabled]="salvando()" (click)="selecionado.set(null)">Fechar</button>
+      </div>
+      <p class="my-3 text-sm text-stone-600">Registre cada ingrediente do pedido usando a unidade {{ item.unidade }}. Confirme o recebimento na tabela abaixo para atualizar os custos. O custo usa a compra recebida mais recente; a média considera o último preço recebido de cada fornecedor. Pedidos pendentes não entram no cálculo. Receber gera uma conta a pagar; confirmar o pagamento registra a saída de dinheiro. Use “Receber e pagar” para compras pagas à vista. O estoque não é movimentado por este registro.</p>
+      @if (erroCompra()) { <p role="alert" class="my-3 text-red-700">{{ erroCompra() }}</p> }
+      <form (ngSubmit)="salvarCompra()" #form="ngForm" class="grid gap-3 sm:grid-cols-2">
+        <label>Fornecedor<select name="fornecedor" required [(ngModel)]="compra.fornecedorId" class="block w-full rounded border p-2">
+          @for (fornecedor of fornecedores(); track fornecedor.id) { <option [ngValue]="fornecedor.id">{{ fornecedor.nome }}</option> }
+        </select></label>
+        <label>Data do pedido<input type="date" name="data" required [(ngModel)]="compra.data" class="block w-full rounded border p-2"></label>
+        <label>Número do pedido / nota<input name="referencia" required maxlength="80" [(ngModel)]="compra.referencia" class="block w-full rounded border p-2"></label>
+        <label>Quantidade ({{ item.unidade }})<input type="number" name="quantidade" required min="0.001" step="0.001" [(ngModel)]="compra.quantidade" class="block w-full rounded border p-2"></label>
+        <label>Valor total do ingrediente (R$)<input type="number" name="total" required min="0" step="0.01" [(ngModel)]="compra.valorTotal" class="block w-full rounded border p-2"></label>
+        <button class="chef-button self-end" type="submit" [disabled]="form.invalid || salvando() || !fornecedores().length">{{ salvando() ? 'Salvando...' : 'Registrar compra' }}</button>
+      </form>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead><tr><th class="p-2">Data / pedido</th><th class="p-2">Fornecedor</th><th class="p-2">Quantidade</th><th class="p-2">Total</th><th class="p-2">Custo / {{ item.unidade }}</th><th class="p-2">Recebimento</th></tr></thead>
+          <tbody>@for (registro of historico(); track registro.id) {
+            <tr class="border-t"><td class="p-2">{{ registro.data | date:'dd/MM/yyyy' }}<br>{{ registro.referencia }}</td><td class="p-2">{{ registro.fornecedorNome }}</td><td class="p-2">{{ registro.quantidade }}</td><td class="p-2">{{ registro.valorTotal | currency:'BRL' }}</td><td class="p-2">{{ registro.custoUnitario | currency:'BRL' }}</td><td class="p-2">@if (registro.recebido) { @if (registro.pagoEm) { <span>Recebido e pago em {{ registro.pagoEm | date:'dd/MM/yyyy HH:mm' }}</span> } @else { <span>Recebido · A pagar</span><button type="button" class="chef-button-secondary" [disabled]="salvando()" (click)="pagarCompra(registro.id)">Confirmar pagamento</button> } } @else { <button type="button" class="chef-button-secondary" [disabled]="salvando()" (click)="receberCompra(registro.id)">Confirmar recebimento</button><button type="button" class="chef-button-secondary" [disabled]="salvando()" (click)="receberCompra(registro.id, true)">Receber e pagar</button> }</td></tr>
+          } @empty { <tr><td colspan="6" class="p-4">Nenhuma compra registrada.</td></tr> }</tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+}

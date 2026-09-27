@@ -1,4 +1,5 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject, computed, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IngredienteResponse } from '../../../models/ingrediente.model';
@@ -111,8 +112,11 @@ export class CalculadoraCustosComponent implements OnInit {
     private pratoService: PratoService
   ) {}
 
+  private readonly destroyRef = inject(DestroyRef);
   ngOnInit() {
     this.carregarDados();
+    this.ingredienteService.compraRecebida$.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.carregarDados());
   }
 
   carregarDados() {
@@ -228,11 +232,7 @@ export class CalculadoraCustosComponent implements OnInit {
   }
 
   custoUnitarioIngrediente(ingrediente?: IngredienteResponse): number {
-    if (!ingrediente || ingrediente.quantidade <= 0) {
-      return 0;
-    }
-
-    return ingrediente.preco / ingrediente.quantidade;
+    return ingrediente?.custoUnitarioAtual ?? 0;
   }
 
   formatarMoeda(valor: number): string {

@@ -12,6 +12,7 @@ export interface PedidoCadastroRequest {
   itens: ItemPedidoRequest[];
   total: number;
   observacao?: string;
+  delivery?: boolean;
 }
 
 export interface PedidoEditarRequest {
@@ -22,6 +23,7 @@ export interface PedidoEditarRequest {
   itens: ItemPedidoRequest[];
   total: number;
   observacao?: string;
+  delivery?: boolean;
 }
 
 export interface ItemPedidoResponse {
@@ -40,6 +42,7 @@ export interface PedidoResponse {
   itens: ItemPedidoResponse[];
   total: number;
   observacao?: string;
+  delivery?: boolean;
   clienteNome: string;
   funcionarioNome: string;
   createdAt: string;

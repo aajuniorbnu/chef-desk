@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { finalize, switchMap } from 'rxjs';
@@ -11,7 +11,24 @@ import { AuthService } from '../../core/auth/auth.service';
   imports: [FormsModule],
   templateUrl: './login.html',
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit, OnDestroy {
+  readonly imagens = [
+    { src: 'assets/login-chefdesk.jpg', alt: 'Mesa de restaurante com prato preparado' },
+    { src: 'assets/login-ingredientes.svg', alt: 'Ilustração de ingredientes frescos' },
+    { src: 'assets/login-pratos.svg', alt: 'Ilustração de um prato servido' },
+  ];
+  imagemAtual = signal(0);
+  pausado = signal(false);
+  private intervalo?: ReturnType<typeof setInterval>;
+  ngOnInit() {
+    this.pausado.set(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.intervalo = setInterval(() => {
+      if (!this.pausado() && !document.hidden) this.imagemAtual.update(i => (i + 1) % this.imagens.length);
+    }, 6000);
+  }
+  ngOnDestroy() { if (this.intervalo) clearInterval(this.intervalo); }
+  selecionarImagem(index: number) { this.imagemAtual.set(index); this.pausado.set(true); }
+
   email = '';
   senha = '';
   carregando = signal(false);

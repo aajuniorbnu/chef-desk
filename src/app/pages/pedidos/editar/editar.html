@@ -5,6 +5,7 @@
     <label class="space-y-1"><span class="text-sm font-bold">Funcionário ID</span><input type="number" min="1" class="w-full rounded-md border border-blue-200 px-3 py-2" name="funcionarioId" [ngModel]="form().funcionarioId" (ngModelChange)="atualizarNumero('funcionarioId', $event)"></label>
     <label class="space-y-1"><span class="text-sm font-bold">Mesa</span><input type="number" min="0" class="w-full rounded-md border border-blue-200 px-3 py-2" name="mesa" [ngModel]="form().mesa" (ngModelChange)="atualizarNumero('mesa', $event)"></label>
     <label class="space-y-1"><span class="text-sm font-bold">Status</span><input class="w-full rounded-md border border-blue-200 px-3 py-2" name="status" [ngModel]="form().status" (ngModelChange)="atualizarCampo('status', $event)"></label>
+    <label class="flex items-center gap-2 md:col-span-2"><input type="checkbox" name="delivery" [ngModel]="form().delivery" (ngModelChange)="atualizarCampo('delivery', $event)">Pedido de delivery — custo de 20% do total</label>
     <label class="space-y-1 md:col-span-2"><span class="text-sm font-bold">Observação</span><textarea class="w-full rounded-md border border-blue-200 px-3 py-2" name="observacao" [ngModel]="form().observacao" (ngModelChange)="atualizarCampo('observacao', $event)"></textarea></label>
 
     <div class="space-y-3 md:col-span-2">

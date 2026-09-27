@@ -27,6 +27,57 @@
     }
   </div>
 
+  <section class="chef-card p-5 space-y-4" aria-labelledby="titulo-financeiro">
+    <div class="flex flex-wrap justify-between gap-3">
+      <div><h3 id="titulo-financeiro" class="text-xl font-black">Dashboard financeira</h3>
+      <p class="text-sm text-stone-500">Totais de todo o período. Pix e dinheiro entram na confirmação; cartão entra após o repasse.</p></div>
+      <span class="text-sm text-stone-600">{{ financeiroService.conectado() ? 'Atualização em tempo real conectada' : 'Reconectando atualização em tempo real…' }}</span>
+    </div>
+    @if (erroFinanceiro()) { <p role="alert" class="text-red-700">{{ erroFinanceiro() }}</p> }
+    @if (financeiro(); as resumo) {
+      <div class="grid gap-4 md:grid-cols-3" aria-live="polite">
+        <div class="rounded-lg bg-chef-50 p-4"><p>Compras recebidas</p><strong class="text-2xl">{{ formatarMoeda(resumo.comprasRecebidas) }}</strong></div>
+        <div class="rounded-lg bg-amber-50 p-4"><p>Contas a pagar</p><strong class="text-2xl">{{ formatarMoeda(resumo.contasAPagar) }}</strong></div>
+        <div class="rounded-lg bg-rose-50 p-4"><p>Saídas pagas</p><strong class="text-2xl">{{ formatarMoeda(resumo.saidasPagas) }}</strong></div>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3" aria-live="polite">
+        <div class="rounded-lg bg-chef-50 p-4"><p>Vendas com pagamento confirmado</p><strong class="text-2xl">{{ formatarMoeda(resumo.vendasConfirmadas) }}</strong></div>
+        <div class="rounded-lg bg-emerald-50 p-4"><p>Entradas líquidas recebidas</p><strong class="text-2xl">{{ formatarMoeda(resumo.entradasLiquidas) }}</strong></div>
+        <div class="rounded-lg bg-amber-50 p-4"><p>Cartão a receber (líquido)</p><strong class="text-2xl">{{ formatarMoeda(resumo.cartaoAReceber) }}</strong></div>
+        <div class="rounded-lg bg-rose-50 p-4"><p>Taxas de cartão · 4%</p><strong class="text-2xl">{{ formatarMoeda(resumo.taxasCartao) }}</strong><p class="text-xs">Pedidos presenciais confirmados, inclusive a receber.</p></div>
+        <div class="rounded-lg bg-rose-50 p-4"><p>Custos de delivery · 20%</p><strong class="text-2xl">{{ formatarMoeda(resumo.custosDelivery) }}</strong><p class="text-xs">Sem acréscimo dos 4% do cartão.</p></div>
+        <div class="rounded-lg bg-chef-50 p-4"><p>Saldo das movimentações</p><strong class="text-2xl">{{ formatarMoeda(resumo.saldoMovimentacoes) }}</strong><p class="text-xs">Entradas líquidas menos fornecedores pagos. Sem saldo inicial.</p></div>
+      </div>
+      <div class="grid gap-3 md:grid-cols-3">
+        <p>Pix recebido: <strong>{{ formatarMoeda(entradasPorForma('PIX')) }}</strong></p>
+        <p>Dinheiro recebido: <strong>{{ formatarMoeda(entradasPorForma('DINHEIRO')) }}</strong></p>
+        <p>Cartão repassado: <strong>{{ formatarMoeda(entradasPorForma('CARTAO')) }}</strong></p>
+      </div>
+      <h4 class="text-lg font-bold">Recebimentos de clientes</h4>
+      <p class="text-sm text-stone-500">Custos são calculados sobre o total do pedido e já descontados do líquido. Não são subtraídos novamente do saldo.</p>
+      <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+        <thead><tr><th class="p-3">Pedido / origem</th><th class="p-3">Forma</th><th class="p-3">Bruto</th><th class="p-3">Cartão</th><th class="p-3">Delivery</th><th class="p-3">Líquido</th><th class="p-3">Situação</th></tr></thead>
+        <tbody>@for (recebimento of resumo.recebimentos; track recebimento.pedidoId) {
+          <tr class="border-t"><td class="p-3">#{{ recebimento.pedidoId }} · {{ recebimento.delivery ? 'Delivery' : 'Presencial' }}</td><td class="p-3">{{ recebimento.formaPagamento }}</td>
+          <td class="p-3">{{ formatarMoeda(recebimento.bruto) }}</td><td class="p-3">{{ formatarMoeda(recebimento.taxaCartao) }}</td><td class="p-3">{{ formatarMoeda(recebimento.custoDelivery) }}</td><td class="p-3">{{ formatarMoeda(recebimento.liquido) }}</td>
+          <td class="p-3">@if (recebimento.recebidoEm) { Recebido em {{ recebimento.recebidoEm | date:'dd/MM/yyyy HH:mm' }} } @else {
+            <button class="chef-button-secondary" type="button" [disabled]="repasseEmAndamento() !== null" (click)="confirmarRepasse(recebimento.pedidoId)">{{ repasseEmAndamento() === recebimento.pedidoId ? 'Registrando…' : 'Confirmar repasse' }}</button>
+          }</td></tr>
+        } @empty { <tr><td colspan="7" class="p-4">Nenhum pagamento confirmado. Registre em Pedidos → Registrar pagamento.</td></tr> }</tbody>
+      </table></div>
+      <h4 class="text-lg font-bold">Contas dos fornecedores</h4>
+      <div class="overflow-x-auto"><table class="w-full text-left text-sm">
+        <thead><tr><th class="p-3">Fornecedor / pedido</th><th class="p-3">Ingrediente</th><th class="p-3">Valor</th><th class="p-3">Situação</th><th class="p-3">Pagamento</th></tr></thead>
+        <tbody>@for (conta of resumo.contas; track conta.compraId) {
+          <tr class="border-t"><td class="p-3">{{ conta.fornecedor }}<br>{{ conta.referencia }}</td><td class="p-3">{{ conta.ingrediente }}</td><td class="p-3">{{ formatarMoeda(conta.valor) }}</td>
+            <td class="p-3">{{ conta.pagoEm ? 'Pago' : 'A pagar' }}</td><td class="p-3">@if (conta.pagoEm) { {{ conta.pagoEm | date:'dd/MM/yyyy HH:mm' }} } @else {
+              <button type="button" class="chef-button-secondary" [disabled]="pagamentoEmAndamento() !== null" (click)="confirmarPagamento(conta)">{{ pagamentoEmAndamento() === conta.compraId ? 'Registrando…' : 'Confirmar pagamento' }}</button>
+            }</td></tr>
+        } @empty { <tr><td colspan="5" class="p-4 text-stone-500">Nenhuma compra recebida.</td></tr> }</tbody>
+      </table></div>
+    } @else if (!erroFinanceiro()) { <p>Carregando financeiro…</p> }
+  </section>
+
   <div class="grid gap-6 xl:grid-cols-[1.5fr_0.5fr]">
     <section class="chef-card p-5">
       <div class="flex flex-wrap items-start justify-between gap-4">

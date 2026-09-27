@@ -15,6 +15,7 @@ export class PedidoCadastrarComponent {
     clienteId: 0,
     funcionarioId: 0,
     mesa: 0,
+    delivery: false,
     status: "",
     itens: [],
     total: 0,

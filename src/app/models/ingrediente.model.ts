@@ -28,4 +28,23 @@ export interface IngredienteResponse {
   fornecedorId: number;
   preco: number;
   fornecedorNome: string;
+  custoUnitarioAtual: number;
+  mediaFornecedores: number | null;
+  dataUltimaCompra: string | null;
+  fornecedorUltimaCompra: string | null;
+}
+
+export interface CompraRequest {
+  fornecedorId: number;
+  data: string;
+  referencia: string;
+  quantidade: number;
+  valorTotal: number;
+}
+export interface CompraResponse extends CompraRequest {
+  recebido: boolean;
+  pagoEm?: string;
+  id: number;
+  fornecedorNome: string;
+  custoUnitario: number;
 }

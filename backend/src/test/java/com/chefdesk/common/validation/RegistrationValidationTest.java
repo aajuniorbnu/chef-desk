@@ -39,6 +39,6 @@ class RegistrationValidationTest {
         }
 
         assertThat(PasswordPolicy.isStrong("senha-fraca")).isFalse();
-        assertThat(PasswordPolicy.isStrong("ChefDesk@2026!Seguro")).isTrue();
+        assertThat(PasswordPolicy.isStrong("TesteUnitario#987Abc")).isTrue();
     }
 }

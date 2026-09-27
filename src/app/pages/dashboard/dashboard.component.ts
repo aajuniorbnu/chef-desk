@@ -1,4 +1,9 @@
-import { Component, OnInit, computed, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DatePipe } from '@angular/common';
+import { catchError, finalize, of, startWith, switchMap } from 'rxjs';
+import { FinanceiroService, FinanceiroResumo, ContaFornecedor } from '../../service/financeiro.service';
+import { IngredienteService } from '../../service/ingrediente.service';
+import { Component, OnInit, DestroyRef, inject, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PedidoResponse } from '../../models/pedido.model';
 import { PedidoService } from '../../service/pedido.service';
@@ -6,10 +11,37 @@ import { PedidoService } from '../../service/pedido.service';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, DatePipe],
   templateUrl: './dashboard.html',
 })
 export class DashboardComponent implements OnInit {
+  readonly financeiroService = inject(FinanceiroService);
+  private readonly ingredientes = inject(IngredienteService);
+  private readonly destroyRef = inject(DestroyRef);
+  financeiro = signal<FinanceiroResumo | null>(null);
+  erroFinanceiro = signal('');
+  repasseEmAndamento = signal<number | null>(null);
+  confirmarRepasse(pedidoId: number) {
+    if (this.repasseEmAndamento() !== null) return;
+    this.repasseEmAndamento.set(pedidoId);
+    this.financeiroService.confirmarRepasse(pedidoId).pipe(
+      finalize(() => this.repasseEmAndamento.set(null)), takeUntilDestroyed(this.destroyRef)
+    ).subscribe({ error: erro => this.erroFinanceiro.set(erro.error?.message || 'Não foi possível confirmar o repasse.') });
+  }
+  entradasPorForma(forma: string): number {
+    return this.financeiro()?.recebimentos.filter(r => r.formaPagamento === forma && r.recebidoEm)
+      .reduce((total, r) => total + r.liquido, 0) ?? 0;
+  }
+  pagamentoEmAndamento = signal<number | null>(null);
+
+  confirmarPagamento(conta: ContaFornecedor) {
+    if (this.pagamentoEmAndamento() !== null) return;
+    this.pagamentoEmAndamento.set(conta.compraId);
+    this.ingredientes.pagarCompra(conta.ingredienteId, conta.compraId).pipe(
+      finalize(() => this.pagamentoEmAndamento.set(null)), takeUntilDestroyed(this.destroyRef)
+    ).subscribe({ error: erro => this.erroFinanceiro.set(erro.error?.message || 'Não foi possível confirmar o pagamento.') });
+  }
+
   pedidos = signal<PedidoResponse[]>([]);
   carregando = signal(true);
   erro = signal('');
@@ -92,6 +124,14 @@ export class DashboardComponent implements OnInit {
   constructor(private readonly pedidoService: PedidoService) {}
 
   ngOnInit(): void {
+    this.financeiroService.alteracoes$.pipe(
+      startWith(undefined),
+      switchMap(() => this.financeiroService.resumo().pipe(catchError(() => {
+        this.erroFinanceiro.set('Não foi possível atualizar o financeiro. Os dados exibidos podem estar desatualizados.');
+        return of(null);
+      }))),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(resumo => { if (resumo) { this.financeiro.set(resumo); this.erroFinanceiro.set(''); } });
     this.pedidoService.listar().subscribe({
       next: (pedidos) => {
         this.pedidos.set(pedidos);

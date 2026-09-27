@@ -39,7 +39,8 @@ public class SecurityConfig {
                                 "/api/v1/auth/login",
                                 "/api/v1/auth/password-recovery",
                                 "/api/v1/auth/register",
-                                "/actuator/health"
+                                "/actuator/health",
+                                "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**"
                         ).permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(resource -> resource.jwt(jwt ->

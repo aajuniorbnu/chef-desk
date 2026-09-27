@@ -88,6 +88,10 @@
               <p class="font-bold text-stone-700">{{ formatarMoeda(linha.custoUnitario) }}</p>
               @if (linha.ingrediente) {
                 <p class="text-xs text-stone-500">por {{ linha.ingrediente.unidade }}</p>
+                <p class="text-xs text-stone-500">{{ linha.ingrediente.fornecedorUltimaCompra || 'Cadastro — sem compras' }}</p>
+                @if (linha.ingrediente.mediaFornecedores !== null) {
+                  <p class="text-xs text-stone-500">Média: {{ formatarMoeda(linha.ingrediente.mediaFornecedores) }}</p>
+                }
               }
             </div>
 
@@ -105,7 +109,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-blue-100 p-5">
         <button type="button" class="chef-button-secondary" (click)="adicionarIngrediente()">Adicionar insumo</button>
-        <p class="text-sm text-stone-500">Base: preço do fornecedor dividido pela quantidade cadastrada.</p>
+        <p class="text-sm text-stone-500">Base: última compra recebida por unidade. Os custos mudam ao confirmar o recebimento do fornecedor. Sem compras recebidas, usa o cadastro.</p>
       </div>
     </section>
 

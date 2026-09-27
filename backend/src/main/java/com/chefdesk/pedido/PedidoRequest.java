@@ -12,6 +12,7 @@ public record PedidoRequest(
         @NotBlank @Pattern(regexp = "[A-Za-z_ÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç ]{2,40}") String status,
         @NotEmpty List<@Valid ItemPedidoRequest> itens,
         @NotNull @DecimalMin("0.00") BigDecimal total,
-        @Size(max = 1000) String observacao
+        @Size(max = 1000) String observacao,
+        Boolean delivery
 ) {}
 

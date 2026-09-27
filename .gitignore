@@ -1,9 +1,14 @@
 .env
 .env.*
-!.env.example
 COMANDOS_CHEFDESK.txt
 backend/target/
 *.log
 .idea/
 .vscode/
 *.iml
+
+# Dependências e arquivos gerados
+node_modules/
+.angular/
+dist/
+.DS_Store

@@ -7,6 +7,7 @@
     <a routerLink="/pedidos/cadastrar" class="chef-button">Novo pedido</a>
   </div>
 
+  @if (erro()) { <p role="alert" class="text-red-700">{{ erro() }}</p> }
   <div class="chef-card overflow-hidden">
     <div class="overflow-x-auto">
       <table class="min-w-full divide-y divide-blue-100 text-left text-sm">
@@ -25,13 +26,18 @@
             <tr>
               <td class="px-5 py-4 font-bold text-stone-900">{{ item.clienteNome }}</td>
               <td class="px-5 py-4 text-stone-600">{{ item.funcionarioNome }}</td>
-              <td class="px-5 py-4 text-stone-600">{{ item.mesa || "-" }}</td>
+              <td class="px-5 py-4 text-stone-600">{{ item.delivery ? "Delivery" : (item.mesa || "-") }}</td>
               <td class="px-5 py-4"><span class="rounded-full bg-chef-100 px-3 py-1 text-xs font-bold text-chef-800">{{ item.status }}</span></td>
               <td class="px-5 py-4 font-bold text-chef-700">R$ {{ item.total }}</td>
               <td class="px-5 py-4">
                 <div class="flex justify-end gap-2">
+                  @if (recebimento(item.id); as pagamento) {
+                    <span class="text-sm">{{ pagamento.formaPagamento }} · {{ pagamento.recebidoEm ? 'Recebido' : 'Aguardando repasse' }}</span>
+                  } @else {
+                  @if (item.status !== 'CANCELADO') { <button type="button" class="chef-button" (click)="abrirRecebimento(item)">Registrar pagamento</button> }
                   <a [routerLink]="['/pedidos/editar', item.id]" class="chef-button-secondary">Editar</a>
                   <button type="button" class="chef-button-secondary" (click)="excluir(item.id)">Excluir</button>
+                  }
                 </div>
               </td>
             </tr>
@@ -45,3 +51,20 @@
     </div>
   </div>
 </section>
+
+@if (selecionado(); as pedido) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+    <section role="dialog" aria-modal="true" aria-labelledby="titulo-recebimento" class="w-full max-w-lg rounded-2xl bg-white p-6 space-y-4">
+      <h2 id="titulo-recebimento" class="text-xl font-black">Pagamento do pedido #{{ pedido.id }}</h2>
+      <p>Total: {{ pedido.total | currency:'BRL' }} · {{ pedido.delivery ? 'Delivery' : 'Presencial' }}</p>
+      <label class="block">Forma de recebimento<select class="block w-full rounded border p-3" [(ngModel)]="formaPagamento" [disabled]="salvando()">
+        <option value="PIX">Pix — sem taxa</option><option value="DINHEIRO">Dinheiro — sem taxa</option><option value="CARTAO">Cartão — 4% (delivery: somente 20%)</option>
+      </select></label>
+      <p>{{ pedido.delivery ? 'Custo de delivery: 20%, sem taxa adicional do cartão.' : (formaPagamento === 'CARTAO' ? 'Taxa do cartão: 4%.' : 'Sem taxa de recebimento.') }}</p>
+      <p class="font-bold">Líquido estimado: {{ liquidoEstimado(pedido) | currency:'BRL' }}</p>
+      <p class="text-sm text-stone-600">{{ formaPagamento === 'CARTAO' ? 'Ficará a receber até confirmar o repasse na dashboard financeira.' : 'Entrada imediata ao confirmar. O custo de delivery, quando aplicável, será descontado do líquido.' }} Após confirmar, o pedido não poderá ser editado ou excluído sem estorno.</p>
+      @if (erro()) { <p role="alert" class="text-red-700">{{ erro() }}</p> }
+      <div class="flex justify-end gap-3"><button type="button" class="chef-button-secondary" [disabled]="salvando()" (click)="selecionado.set(null)">Cancelar</button><button type="button" class="chef-button" [disabled]="salvando()" (click)="confirmarRecebimento()">{{ salvando() ? 'Registrando…' : 'Confirmar pagamento' }}</button></div>
+    </section>
+  </div>
+}

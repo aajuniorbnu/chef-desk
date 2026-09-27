@@ -15,6 +15,8 @@ public class Pedido extends AuditableEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = "cliente_id") private Cliente cliente;
     @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = "funcionario_id") private Funcionario funcionario;
     private Integer mesa;
+    @Column(nullable = false) private boolean delivery;
+    public boolean isDelivery() { return delivery; }
     @Column(nullable = false, length = 40) private String status;
     @Column(nullable = false, precision = 14, scale = 2) private BigDecimal total = BigDecimal.ZERO;
     @Column(length = 1000) private String observacao;
@@ -28,6 +30,7 @@ public class Pedido extends AuditableEntity {
     public String getObservacao() { return observacao; } public List<ItemPedido> getItens() { return itens; }
 
     public void updateHeader(PedidoRequest r, Cliente cliente, Funcionario funcionario) {
+        this.delivery = Boolean.TRUE.equals(r.delivery());
         this.cliente = cliente; this.funcionario = funcionario; this.mesa = r.mesa() == null || r.mesa() == 0 ? null : r.mesa();
         this.status = r.status().trim().toUpperCase(java.util.Locale.ROOT);
         this.observacao = r.observacao() == null || r.observacao().isBlank() ? null : r.observacao().trim();

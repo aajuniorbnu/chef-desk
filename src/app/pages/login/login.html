@@ -1,8 +1,12 @@
 <main class="relative min-h-screen overflow-hidden bg-slate-950">
-  <img src="assets/login-chefdesk.jpg" alt="Mesa de restaurante com prato preparado" class="absolute inset-0 size-full object-cover object-center">
+  @for (imagem of imagens; track imagem.src; let i = $index) {
+    <img [src]="imagem.src" [alt]="imagem.alt" [attr.aria-hidden]="imagemAtual() !== i"
+         [style.opacity]="imagemAtual() === i ? 1 : 0"
+         class="absolute inset-0 size-full object-cover object-center transition-opacity duration-1000 motion-reduce:transition-none">
+  }
   <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-slate-950/20"></div>
 
-  <section class="relative z-10 flex min-h-screen items-center px-5 py-10 sm:px-10 lg:px-16">
+  <section class="relative z-10 flex min-h-screen items-center px-5 pt-10 pb-24 sm:px-10 lg:px-16">
     <div class="w-full max-w-md rounded-3xl border border-white/15 bg-white/95 p-7 shadow-2xl backdrop-blur sm:p-9">
       <div class="flex items-center gap-3">
         <img src="assets/chefdesk-logo-display.png" alt="Logo ChefDesk" class="size-14 rounded-2xl object-contain">
@@ -58,6 +62,15 @@
       <p class="mt-6 text-center text-xs text-stone-400">Acesso protegido e exclusivo para a equipe do restaurante.</p>
     </div>
   </section>
+
+  <nav aria-label="Imagens de apresentação" class="absolute bottom-5 left-0 right-0 z-20 flex items-center justify-center gap-3">
+    @for (imagem of imagens; track imagem.src; let i = $index) {
+      <button type="button" class="min-h-11 min-w-11 rounded-full border border-white/50 text-white"
+        [class.bg-white/30]="imagemAtual() === i" [attr.aria-label]="'Mostrar imagem ' + (i + 1)"
+        [attr.aria-current]="imagemAtual() === i ? 'true' : null" (click)="selecionarImagem(i)">{{ i + 1 }}</button>
+    }
+    <button type="button" class="min-h-11 rounded-full border border-white/50 px-4 text-sm text-white" (click)="pausado.set(!pausado())">{{ pausado() ? 'Reproduzir' : 'Pausar' }}</button>
+  </nav>
 
   @if (modalRecuperacaoAberto()) {
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 px-4 py-8 backdrop-blur-sm" (click)="fecharRecuperacao()">
